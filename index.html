@@ -8,7 +8,6 @@
   <style>
     :root {
       --bg: #05070c;
-      --surface: #0b0f19;
       --border: #1e2638;
       --text: #e6ecf5;
       --muted: #8c98ad;
@@ -24,12 +23,20 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Shared container so hero text & directory align on the exact same left edge */
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 5vw;
+      width: 100%;
+    }
+
     /* Hero */
     .hero {
       position: relative;
-      min-height: 70vh;
-      max-height: 760px;
-      background: url(hero-bg.jpg) right center/cover no-repeat;
+      min-height: 58vh;
+      max-height: 620px;
+      background: url(hero-bg.jpg) right 12% / cover no-repeat;
       display: flex;
       align-items: center;
       border-bottom: 1px solid var(--border);
@@ -38,25 +45,32 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(5,7,12,.92) 0%, rgba(5,7,12,.68) 40%, rgba(5,7,12,.15) 70%);
+      background: linear-gradient(
+        90deg,
+        rgba(5,7,12,.94) 0%,
+        rgba(5,7,12,.72) 38%,
+        rgba(5,7,12,.12) 68%
+      );
     }
     .copy {
       position: relative;
-      max-width: 540px;
-      padding: 4rem 6vw;
+      max-width: 520px;
+      padding: 3rem 0;
     }
     h1 {
       font-family: "Bangers", "Impact", sans-serif;
-      font-size: clamp(3rem, 6vw, 5.2rem);
-      margin: 0 0 .25em;
+      font-size: clamp(2.8rem, 5.2vw, 4.6rem);
+      line-height: 1.02;
+      white-space: nowrap;
+      margin: 0 0 .3em;
       letter-spacing: .04em;
       color: #fff;
       -webkit-text-stroke: 2px #0a0f1f;
-      text-shadow: 4px 4px 0 var(--red), 8px 8px 0 #0a0f1f;
+      text-shadow: 4px 4px 0 var(--red), 7px 7px 0 #0a0f1f;
       transform: skew(-4deg);
     }
     .lead {
-      font-size: clamp(1rem, 1.3vw, 1.18rem);
+      font-size: clamp(1rem, 1.2vw, 1.12rem);
       line-height: 1.6;
       color: #dfe6f0;
       margin: 0;
@@ -71,21 +85,19 @@
 
     /* Berkshire-style direct directory */
     .directory {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 3.5rem 6vw 4rem;
+      padding: 2.5rem 0 3.5rem;
     }
     .dir-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 2rem 3.5rem;
+      gap: 2rem 4rem;
     }
     .dir-group h2 {
       font-size: .78rem;
       text-transform: uppercase;
       letter-spacing: .12em;
       color: var(--muted);
-      margin: 0 0 1rem;
+      margin: 0 0 .75rem;
       padding-bottom: .5rem;
       border-bottom: 1px solid var(--border);
     }
@@ -102,7 +114,7 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 1rem;
-      padding: .9rem .25rem;
+      padding: .85rem .2rem;
       text-decoration: none;
       color: var(--text);
       transition: color .15s ease, transform .15s ease;
@@ -113,21 +125,22 @@
     }
     .link-title {
       font-weight: 600;
-      font-size: 1.02rem;
+      font-size: 1rem;
     }
     .link-meta {
       font-size: .85rem;
       color: var(--muted);
       text-align: right;
+      white-space: nowrap;
     }
 
     footer {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 1.5rem 6vw 3rem;
       border-top: 1px solid var(--border);
+      padding: 1.5rem 0 2.5rem;
       font-size: .85rem;
       color: var(--muted);
+    }
+    .footer-inner {
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -137,89 +150,97 @@
     footer a:hover { color: var(--accent); }
 
     @media (max-width: 768px) {
-      .hero { min-height: 58vh; align-items: flex-end; background-position: 70% center; }
+      .hero { min-height: 56vh; align-items: flex-end; background-position: 75% top; }
       .hero:before { background: linear-gradient(0deg, rgba(5,7,12,.94) 0%, rgba(5,7,12,.45) 55%, rgba(5,7,12,.1) 100%); }
-      .copy { max-width: none; padding: 3rem 6vw 2.5rem; }
-      .dir-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .copy { max-width: none; padding: 2.5rem 0 2rem; }
+      h1 { white-space: normal; }
+      .dir-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .link-meta { white-space: normal; }
     }
   </style>
 </head>
 <body>
 
   <section class="hero">
-    <div class="copy">
-      <h1>Ian A. Peña</h1>
-      <p class="lead">
-        Ten-plus years running operations, delivery, and PMO programs—from retail and reverse logistics to Tesla.
-        I build AI-enabled workflows, small-business tools, and a puzzle battle game live at
-        <a href="https://duelcasters.com" target="_blank" rel="noopener">duelcasters.com</a>.
-      </p>
+    <div class="wrap">
+      <div class="copy">
+        <h1>Ian A. Peña</h1>
+        <p class="lead">
+          Ten-plus years running operations, delivery, and PMO programs—from retail and reverse logistics to Tesla.
+          I build AI-enabled workflows, small-business tools, and a puzzle battle game live at
+          <a href="https://duelcasters.com" target="_blank" rel="noopener">duelcasters.com</a>.
+        </p>
+      </div>
     </div>
   </section>
 
   <main class="directory">
-    <div class="dir-grid">
+    <div class="wrap">
+      <div class="dir-grid">
 
-      <div class="dir-group">
-        <h2>Work &amp; Builds</h2>
-        <ul class="dir-list">
-          <li>
-            <a href="resume.html">
-              <span class="link-title">Resume &amp; Experience</span>
-              <span class="link-meta">PMP · ISO 9001 · Tesla</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://duelcasters.com" target="_blank" rel="noopener">
-              <span class="link-title">duelcasters.com</span>
-              <span class="link-meta">Game · M1 CI Runner</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://thecscharp.com" target="_blank" rel="noopener">
-              <span class="link-title">thecscharp.com</span>
-              <span class="link-meta">Email-to-Deploy Pipeline</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://github.com/IanAPena" target="_blank" rel="noopener">
-              <span class="link-title">GitHub</span>
-              <span class="link-meta">Source &amp; Repos</span>
-            </a>
-          </li>
-        </ul>
+        <div class="dir-group">
+          <h2>Work &amp; Builds</h2>
+          <ul class="dir-list">
+            <li>
+              <a href="resume.html">
+                <span class="link-title">Resume &amp; Experience</span>
+                <span class="link-meta">PMP · ISO 9001 · Tesla</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://duelcasters.com" target="_blank" rel="noopener">
+                <span class="link-title">duelcasters.com</span>
+                <span class="link-meta">Game · M1 CI Runner</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://thecscharp.com" target="_blank" rel="noopener">
+                <span class="link-title">thecscharp.com</span>
+                <span class="link-meta">Email-to-Deploy Pipeline</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/IanAPena" target="_blank" rel="noopener">
+                <span class="link-title">GitHub</span>
+                <span class="link-meta">Source &amp; Repos</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="dir-group">
+          <h2>Trading &amp; Notes</h2>
+          <ul class="dir-list">
+            <li>
+              <a href="trading.html">
+                <span class="link-title">Trading Log</span>
+                <span class="link-meta">Daily &amp; Weekly Recaps</span>
+              </a>
+            </li>
+            <li>
+              <a href="risk.html">
+                <span class="link-title">Risk Framework</span>
+                <span class="link-meta">Account Sizing &amp; Stops</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:ian@ianapena.com">
+                <span class="link-title">Contact</span>
+                <span class="link-meta">ian@ianapena.com</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
       </div>
-
-      <div class="dir-group">
-        <h2>Trading &amp; Notes</h2>
-        <ul class="dir-list">
-          <li>
-            <a href="trading.html">
-              <span class="link-title">Trading Log</span>
-              <span class="link-meta">Daily &amp; Weekly Recaps</span>
-            </a>
-          </li>
-          <li>
-            <a href="risk.html">
-              <span class="link-title">Risk Framework</span>
-              <span class="link-meta">Account Sizing &amp; Stops</span>
-            </a>
-          </li>
-          <li>
-            <a href="mailto:ian@ianapena.com">
-              <span class="link-title">Contact</span>
-              <span class="link-meta">ian@ianapena.com</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-
     </div>
   </main>
 
   <footer>
-    <span>Ian A. Peña · Massachusetts</span>
-    <span><a href="https://github.com/IanAPena/ianapena-com" target="_blank" rel="noopener">View Source on GitHub</a></span>
+    <div class="wrap footer-inner">
+      <span>Ian A. Peña · Massachusetts</span>
+      <span><a href="https://github.com/IanAPena/ianapena-com" target="_blank" rel="noopener">View Source on GitHub</a></span>
+    </div>
   </footer>
 
 </body>
