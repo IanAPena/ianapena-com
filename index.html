@@ -1,17 +1,226 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600&display=swap" rel="stylesheet"><title>Ian A. Peña</title>
-<style>
-body{margin:0;background:#05070c;font-family:"Inter","Helvetica Neue",Arial,sans-serif}
-.hero{position:relative;min-height:100vh;aspect-ratio:16/9;background:url(hero-bg.jpg) right center/cover no-repeat;display:flex;align-items:center}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,5,10,.85) 0%,rgba(3,5,10,.55) 35%,rgba(3,5,10,0) 55%)}
-.copy{position:relative;max-width:40%;padding-left:6vw;color:#fff}
-h1{font-family:"Bangers","Impact",sans-serif;font-size:clamp(2.8rem,6vw,5.4rem);margin:0 0 .3em;letter-spacing:.04em;color:#fff;-webkit-text-stroke:2px #0a0f1f;text-shadow:4px 4px 0 #e8452c,8px 8px 0 #0a0f1f;transform:skew(-4deg)}
-p{font-size:clamp(1rem,1.35vw,1.3rem);line-height:1.6;color:#dfe6f0;margin:0}
-a{color:#f5c26b;font-weight:600;text-decoration:none;border-bottom:2px solid rgba(245,194,107,.6)}
-a:hover{color:#fff;border-color:#fff}
-@media(max-width:800px){.hero{aspect-ratio:auto;align-items:flex-end;background-position:70% center}.copy{max-width:none;padding:0 6vw 10vh}.hero:before{background:linear-gradient(0deg,rgba(3,5,10,.92) 0%,rgba(3,5,10,.3) 60%,rgba(3,5,10,0))}}
-</style></head><body>
-<section class="hero"><div class="copy">
-<h1>Ian A. Peña</h1>
-<p>Ten-plus years running sales floors, delivery operations and logistics teams, from retail to reverse logistics to Tesla. These days I also build AI-powered tools for small businesses, and a puzzle battle game that's live at <a href="https://duelcasters.com" target="_blank" rel="noopener">duelcasters.com</a>.</p>
-</div></section></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Ian A. Peña</title>
+  <style>
+    :root {
+      --bg: #05070c;
+      --surface: #0b0f19;
+      --border: #1e2638;
+      --text: #e6ecf5;
+      --muted: #8c98ad;
+      --accent: #f5c26b;
+      --red: #e8452c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 70vh;
+      max-height: 760px;
+      background: url(hero-bg.jpg) right center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(5,7,12,.92) 0%, rgba(5,7,12,.68) 40%, rgba(5,7,12,.15) 70%);
+    }
+    .copy {
+      position: relative;
+      max-width: 540px;
+      padding: 4rem 6vw;
+    }
+    h1 {
+      font-family: "Bangers", "Impact", sans-serif;
+      font-size: clamp(3rem, 6vw, 5.2rem);
+      margin: 0 0 .25em;
+      letter-spacing: .04em;
+      color: #fff;
+      -webkit-text-stroke: 2px #0a0f1f;
+      text-shadow: 4px 4px 0 var(--red), 8px 8px 0 #0a0f1f;
+      transform: skew(-4deg);
+    }
+    .lead {
+      font-size: clamp(1rem, 1.3vw, 1.18rem);
+      line-height: 1.6;
+      color: #dfe6f0;
+      margin: 0;
+    }
+    .lead a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 2px solid rgba(245,194,107,.5);
+    }
+    .lead a:hover { color: #fff; border-color: #fff; }
+
+    /* Berkshire-style direct directory */
+    .directory {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 3.5rem 6vw 4rem;
+    }
+    .dir-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem 3.5rem;
+    }
+    .dir-group h2 {
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--muted);
+      margin: 0 0 1rem;
+      padding-bottom: .5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .dir-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .dir-list li {
+      border-bottom: 1px solid rgba(30,38,56,.6);
+    }
+    .dir-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: .9rem .25rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: color .15s ease, transform .15s ease;
+    }
+    .dir-list a:hover {
+      color: var(--accent);
+      transform: translateX(4px);
+    }
+    .link-title {
+      font-weight: 600;
+      font-size: 1.02rem;
+    }
+    .link-meta {
+      font-size: .85rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    footer {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.5rem 6vw 3rem;
+      border-top: 1px solid var(--border);
+      font-size: .85rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 768px) {
+      .hero { min-height: 58vh; align-items: flex-end; background-position: 70% center; }
+      .hero:before { background: linear-gradient(0deg, rgba(5,7,12,.94) 0%, rgba(5,7,12,.45) 55%, rgba(5,7,12,.1) 100%); }
+      .copy { max-width: none; padding: 3rem 6vw 2.5rem; }
+      .dir-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="copy">
+      <h1>Ian A. Peña</h1>
+      <p class="lead">
+        Ten-plus years running operations, delivery, and PMO programs—from retail and reverse logistics to Tesla.
+        I build AI-enabled workflows, small-business tools, and a puzzle battle game live at
+        <a href="https://duelcasters.com" target="_blank" rel="noopener">duelcasters.com</a>.
+      </p>
+    </div>
+  </section>
+
+  <main class="directory">
+    <div class="dir-grid">
+
+      <div class="dir-group">
+        <h2>Work &amp; Builds</h2>
+        <ul class="dir-list">
+          <li>
+            <a href="resume.html">
+              <span class="link-title">Resume &amp; Experience</span>
+              <span class="link-meta">PMP · ISO 9001 · Tesla</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://duelcasters.com" target="_blank" rel="noopener">
+              <span class="link-title">duelcasters.com</span>
+              <span class="link-meta">Game · M1 CI Runner</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://thecscharp.com" target="_blank" rel="noopener">
+              <span class="link-title">thecscharp.com</span>
+              <span class="link-meta">Email-to-Deploy Pipeline</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/IanAPena" target="_blank" rel="noopener">
+              <span class="link-title">GitHub</span>
+              <span class="link-meta">Source &amp; Repos</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="dir-group">
+        <h2>Trading &amp; Notes</h2>
+        <ul class="dir-list">
+          <li>
+            <a href="trading.html">
+              <span class="link-title">Trading Log</span>
+              <span class="link-meta">Daily &amp; Weekly Recaps</span>
+            </a>
+          </li>
+          <li>
+            <a href="risk.html">
+              <span class="link-title">Risk Framework</span>
+              <span class="link-meta">Account Sizing &amp; Stops</span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:ian@ianapena.com">
+              <span class="link-title">Contact</span>
+              <span class="link-meta">ian@ianapena.com</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <span>Ian A. Peña · Massachusetts</span>
+    <span><a href="https://github.com/IanAPena/ianapena-com" target="_blank" rel="noopener">View Source on GitHub</a></span>
+  </footer>
+
+</body>
+</html>
