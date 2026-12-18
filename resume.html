@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ian A. Pena — Career Timeline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05070c;
+      --surface: #0b101b;
+      --border: #1e2638;
+      --text: #e6ecf5;
+      --muted: #8c98ad;
+      --accent: #f5c26b;
+      --red: #e8452c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--red), var(--accent));
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 32px;
+      margin-bottom: 48px;
+    }
+    .back-link {
+      display: inline-block;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .back-link:hover { text-decoration: underline; }
+    h1 {
+      font-family: "Bangers", "Impact", sans-serif;
+      font-size: clamp(2.6rem, 6vw, 4rem);
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      line-height: 1.05;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin-top: 10px;
+      max-width: 640px;
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .nav-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .nav-pill:hover, .nav-pill.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .timeline {
+      position: relative;
+      padding-left: 36px;
+    }
+    .timeline-track {
+      position: absolute;
+      left: 11px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+    .timeline-fill {
+      position: absolute;
+      left: 11px;
+      top: 0;
+      width: 2px;
+      height: 0%;
+      background: linear-gradient(180deg, var(--red), var(--accent));
+      transition: height 0.12s ease-out;
+    }
+    .milestone {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 36px;
+      opacity: 0.35;
+      transform: translateY(18px);
+      transition: opacity 0.45s ease, transform 0.45s ease, border-color 0.3s ease;
+    }
+    .milestone.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .milestone.active {
+      border-color: var(--accent);
+    }
+    .milestone::before {
+      content: "";
+      position: absolute;
+      left: -32px;
+      top: 32px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 3px solid var(--border);
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .milestone.visible::before {
+      border-color: var(--red);
+      background: var(--accent);
+    }
+    .period {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 6px;
+    }
+    .milestone h2 {
+      font-family: "Bangers", "Impact", sans-serif;
+      font-size: 1.85rem;
+      letter-spacing: 0.03em;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .role {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+    .milestone p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .details-toggle {
+      margin-top: 14px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .details-toggle:hover { border-color: var(--accent); }
+    .details-list {
+      margin-top: 14px;
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 0.9rem;
+      display: none;
+    }
+    .milestone.expanded .details-list { display: block; }
+    .details-list li { margin-bottom: 6px; }
+    footer {
+      margin-top: 64px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover { text-decoration: underline; }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="wrap">
+    <header>
+      <a class="back-link" href="index.html">&larr; Back to Home</a>
+      <h1>Career Timeline</h1>
+      <p class="subtitle">Scroll-driven operational, reliability, and risk governance trajectory across hardware lifecycle, high-volume retail, automotive manufacturing, and ongoing systems architecture.</p>
+      <nav class="nav-pills" aria-label="Timeline sections">
+        <a class="nav-pill" href="#mainstream">2012–2015 Mainstream Global</a>
+        <a class="nav-pill" href="#family-dollar">2015–2018 Family Dollar</a>
+        <a class="nav-pill" href="#tesla">2018–2026 Tesla</a>
+        <a class="nav-pill" href="#governance">Ongoing Governance</a>
+      </nav>
+    </header>
+
+    <main class="timeline" id="timeline">
+      <div class="timeline-track"></div>
+      <div class="timeline-fill" id="timelineFill"></div>
+
+      <article class="milestone" id="mainstream">
+        <span class="period">2012–2015</span>
+        <h2>Mainstream Global</h2>
+        <div class="role">IT Asset Disposition &amp; Hardware Lifecycle Operations</div>
+        <p>Built foundational discipline in asset chain-of-custody, hardware diagnostics, and structured operational workflows for enterprise technology recovery.</p>
+        <button class="details-toggle" type="button">Toggle Highlights</button>
+        <ul class="details-list">
+          <li>Managed end-to-end intake, triage, and auditability for enterprise hardware batches.</li>
+          <li>Standardized quality verification and data-sanitization compliance checkpoints.</li>
+        </ul>
+      </article>
+
+      <article class="milestone" id="family-dollar">
+        <span class="period">2015–2018</span>
+        <h2>Family Dollar</h2>
+        <div class="role">High-Velocity Retail Operations &amp; Inventory Control</div>
+        <p>Led store-level execution, inventory integrity, and team coordination under tight margin and throughput constraints.</p>
+        <button class="details-toggle" type="button">Toggle Highlights</button>
+        <ul class="details-list">
+          <li>Reduced shrink and discrepancy rates through disciplined cycle counts and receiving audits.</li>
+          <li>Trained associates on point-of-sale reliability, safety, and peak-volume execution.</li>
+        </ul>
+      </article>
+
+      <article class="milestone" id="tesla">
+        <span class="period">2018–2026</span>
+        <h2>Tesla</h2>
+        <div class="role">Production, Quality &amp; Systems Operations</div>
+        <p>Drove root-cause analysis, process reliability, and cross-functional escalation across high-throughput EV operations and service readiness.</p>
+        <button class="details-toggle" type="button">Toggle Highlights</button>
+        <ul class="details-list">
+          <li>Partnered with engineering and quality teams to isolate recurring failure modes and tighten containment.</li>
+          <li>Maintained operational continuity, safety governance, and KPI visibility across shifts.</li>
+        </ul>
+      </article>
+
+      <article class="milestone" id="governance">
+        <span class="period">Ongoing</span>
+        <h2>Ongoing Systems &amp; Risk Governance</h2>
+        <div class="role">Resilience Architecture, Auditability &amp; Control Frameworks</div>
+        <p>Designing durable operational systems with explicit risk boundaries, observability, and repeatable governance across technical and human workflows.</p>
+        <button class="details-toggle" type="button">Toggle Highlights</button>
+        <ul class="details-list">
+          <li>Focus on failure-mode prevention, clear escalation paths, and verifiable compliance trails.</li>
+          <li>Building lightweight, inspectable web and operational tooling.</li>
+        </ul>
+      </article>
+    </main>
+
+    <footer>
+      <span>Ian A. Pena</span>
+      <div class="footer-links">
+        <a href="https://x.com/ianapena" target="_blank" rel="noopener noreferrer">@ianapena</a>
+        <a href="https://github.com/IanAPena/ianapena-com" target="_blank" rel="noopener noreferrer">View Source on GitHub</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const progressBar = document.getElementById("scrollProgress");
+    const timeline = document.getElementById("timeline");
+    const timelineFill = document.getElementById("timelineFill");
+    const milestones = Array.from(document.querySelectorAll(".milestone"));
+    const pills = Array.from(document.querySelectorAll(".nav-pill"));
+
+    function updateScroll() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      progressBar.style.width = pct + "%";
+
+      const rect = timeline.getBoundingClientRect();
+      const viewMid = window.innerHeight * 0.55;
+      const filled = Math.min(rect.height, Math.max(0, viewMid - rect.top));
+      const fillPct = rect.height > 0 ? (filled / rect.height) * 100 : 0;
+      timelineFill.style.height = fillPct + "%";
+
+      let activeId = milestones[0]?.id;
+      milestones.forEach((m) => {
+        const r = m.getBoundingClientRect();
+        if (r.top <= viewMid) activeId = m.id;
+        m.classList.toggle("active", m.id === activeId);
+      });
+      pills.forEach((p) => {
+        p.classList.toggle("active", p.getAttribute("href") === "#" + activeId);
+      });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.15 });
+
+    milestones.forEach((m) => {
+      observer.observe(m);
+      const btn = m.querySelector(".details-toggle");
+      btn.addEventListener("click", () => m.classList.toggle("expanded"));
+    });
+
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    window.addEventListener("resize", updateScroll);
+    updateScroll();
+  </script>
+</body>
+</html>
