@@ -1,0 +1,1209 @@
+{
+  "meta": {
+    "ticker": "QRZC",
+    "darwinexUrl": "https://www.darwinexzero.com/darwin/QRZC",
+    "resetStart": "2026-12-14",
+    "resetGoal": "50 trading days · Road to DarwinIA Gold",
+    "latestDarwinIA": {
+      "rating": 75.05,
+      "rank": 750,
+      "total": 8816,
+      "decReturnPct": 2.4,
+      "snapshotLabel": "Dec 18, 2026 · 14:00 UTC"
+    },
+    "unit": "R (1R = fixed risk unit, identical across all weeks)",
+    "weeksOrder": "chronological (oldest first)",
+    "tradesOrder": "chronological by trading day, then entry order",
+    "tradingDayRule": "Entries after 6:00 PM ET count as the next trading day.",
+    "tradeDefinition": "Same-direction tickets opened within 5 seconds count as one trade; positions carried in from before a week are not counted in that week.",
+    "ruleFramework": "OK/BROKE scored against the current QRZC framework for all weeks: NDX 0.4-lot cap, stop on record, one position at a time / no adding, max 2 trades per H1 candle unless an earlier trade that hour made 2R, -3R daily stop.",
+    "darwinIANote": "DarwinIA values are shown only where a logged snapshot exists; none was logged for the week ending Dec 4.",
+    "disclaimer": "Personal trading journal · Not investment advice · Past performance is not indicative of future results"
+  },
+  "weeks": [
+    {
+      "id": "2026-12-04",
+      "label": "Nov 30 – Dec 4, 2026",
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-04",
+      "cardImage": "assets/cards/qrzc-week-2026-12-04.png",
+      "netR": 74.93,
+      "trades": 14,
+      "wins": 10,
+      "losses": 4,
+      "winRate": 71.4,
+      "avgWinR": 8.1,
+      "avgLossR": -1.52,
+      "profitFactor": 13.35,
+      "okTrades": 0,
+      "brokeTrades": 14,
+      "okR": 0,
+      "brokeR": 74.93,
+      "days": [
+        {
+          "date": "2026-11-30",
+          "label": "Mon Nov 30",
+          "netR": 2.59,
+          "trades": 1,
+          "wins": 1,
+          "losses": 0,
+          "ruleStatus": "BROKE"
+        },
+        {
+          "date": "2026-12-01",
+          "label": "Tue Dec 1",
+          "netR": -2.79,
+          "trades": 3,
+          "wins": 0,
+          "losses": 3,
+          "ruleStatus": "BROKE"
+        },
+        {
+          "date": "2026-12-02",
+          "label": "Wed Dec 2",
+          "netR": 0,
+          "trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "ruleStatus": "NO TRADES"
+        },
+        {
+          "date": "2026-12-03",
+          "label": "Thu Dec 3",
+          "netR": 13.59,
+          "trades": 1,
+          "wins": 1,
+          "losses": 0,
+          "ruleStatus": "BROKE"
+        },
+        {
+          "date": "2026-12-04",
+          "label": "Fri Dec 4",
+          "netR": 61.55,
+          "trades": 9,
+          "wins": 8,
+          "losses": 1,
+          "ruleStatus": "BROKE"
+        }
+      ],
+      "byInstrument": [
+        {
+          "symbol": "NDX",
+          "trades": 14,
+          "netR": 74.93,
+          "okTrades": 0,
+          "brokeTrades": 14
+        }
+      ],
+      "darwinIA": null,
+      "notes": [
+        "NDX only. +74.93R on 14 trades (10W / 4L); every entry fell outside the current risk framework.",
+        "Entry sizes ran from 0.4 to 2.3 lots against the current 0.4-lot NDX cap; several entries were added to open positions; most had no stop-loss on record.",
+        "Monday and Tuesday entries were adds to a long NDX basket opened the prior week; that carried-in basket is not counted as a trade of this week.",
+        "Predates the current rule set (adopted Dec 6–8) and the Dec 14 reset; scored against the current framework for comparability."
+      ],
+      "nextFocus": "Current rules (0.4-lot NDX cap, stop on every entry, one position at a time) were adopted Dec 6–8; the 50-day reset began Dec 14."
+    },
+    {
+      "id": "2026-12-11",
+      "label": "Dec 7 – Dec 11, 2026",
+      "startDate": "2026-12-07",
+      "endDate": "2026-12-11",
+      "cardImage": "assets/cards/qrzc-week-2026-12-11.png",
+      "netR": 22.99,
+      "trades": 48,
+      "wins": 19,
+      "losses": 29,
+      "winRate": 39.6,
+      "avgWinR": 2.25,
+      "avgLossR": -0.68,
+      "profitFactor": 2.16,
+      "okTrades": 29,
+      "brokeTrades": 19,
+      "okR": -2.33,
+      "brokeR": 25.32,
+      "days": [
+        {
+          "date": "2026-12-07",
+          "label": "Mon Dec 7",
+          "netR": -2.7,
+          "trades": 14,
+          "wins": 5,
+          "losses": 9,
+          "ruleStatus": "BROKE"
+        },
+        {
+          "date": "2026-12-08",
+          "label": "Tue Dec 8",
+          "netR": -1.64,
+          "trades": 10,
+          "wins": 2,
+          "losses": 8,
+          "ruleStatus": "BROKE"
+        },
+        {
+          "date": "2026-12-09",
+          "label": "Wed Dec 9",
+          "netR": 0.46,
+          "trades": 11,
+          "wins": 3,
+          "losses": 8,
+          "ruleStatus": "BROKE"
+        },
+        {
+          "date": "2026-12-10",
+          "label": "Thu Dec 10",
+          "netR": 21.55,
+          "trades": 8,
+          "wins": 6,
+          "losses": 2,
+          "ruleStatus": "BROKE"
+        },
+        {
+          "date": "2026-12-11",
+          "label": "Fri Dec 11",
+          "netR": 5.32,
+          "trades": 5,
+          "wins": 3,
+          "losses": 2,
+          "ruleStatus": "OK"
+        }
+      ],
+      "byInstrument": [
+        {
+          "symbol": "NDX",
+          "trades": 48,
+          "netR": 22.99,
+          "okTrades": 29,
+          "brokeTrades": 19
+        }
+      ],
+      "darwinIA": {
+        "rating": 74.75,
+        "rank": 626,
+        "total": 8807,
+        "decReturnPct": 2.33,
+        "snapshotLabel": "Dec 11, 2026 · 11:51 AM ET"
+      },
+      "notes": [
+        "Every entry was 0.4 lots or less. Friday was fully clean: 5 of 5 trades OK, +5.32R.",
+        "Thursday +21.55R came mostly from five stacked shorts, 1.6 lots at once against the 0.4-lot cap, four with no stop on record.",
+        "Wednesday went past the −3R daily stop and trading continued; the 2-trades-per-H1 limit was exceeded on Monday, Tuesday and Wednesday.",
+        "Rules were adopted Dec 6–8, before the Dec 14 reset. Monday Dec 7 is scored against the current framework, including the H1 limit.",
+        "Monday's 6:29 PM ET entry counts as Tuesday under the after-6 PM trading-day rule."
+      ],
+      "nextFocus": "Keep Friday's process: 0.4 max, a stop on every entry, one position at a time, max 2 trades per H1, done at −3R."
+    },
+    {
+      "id": "2026-12-18",
+      "label": "Dec 14 – Dec 18, 2026",
+      "startDate": "2026-12-14",
+      "endDate": "2026-12-18",
+      "cardImage": "assets/cards/qrzc-week-2026-12-18.png",
+      "netR": -1.07,
+      "trades": 30,
+      "wins": 9,
+      "losses": 21,
+      "winRate": 30.0,
+      "avgWinR": 1.68,
+      "avgLossR": -0.77,
+      "profitFactor": 0.93,
+      "okTrades": 17,
+      "brokeTrades": 13,
+      "okR": 3.76,
+      "brokeR": -4.82,
+      "days": [
+        {
+          "date": "2026-12-14",
+          "label": "Mon Dec 14",
+          "netR": -1.59,
+          "trades": 3,
+          "wins": 0,
+          "losses": 3,
+          "ruleStatus": "BROKE"
+        },
+        {
+          "date": "2026-12-15",
+          "label": "Tue Dec 15",
+          "netR": 3.86,
+          "trades": 9,
+          "wins": 4,
+          "losses": 5,
+          "ruleStatus": "BROKE"
+        },
+        {
+          "date": "2026-12-16",
+          "label": "Wed Dec 16",
+          "netR": 3.43,
+          "trades": 5,
+          "wins": 4,
+          "losses": 1,
+          "ruleStatus": "OK"
+        },
+        {
+          "date": "2026-12-17",
+          "label": "Thu Dec 17",
+          "netR": -3.58,
+          "trades": 4,
+          "wins": 0,
+          "losses": 4,
+          "ruleStatus": "BROKE"
+        },
+        {
+          "date": "2026-12-18",
+          "label": "Fri Dec 18",
+          "netR": -3.19,
+          "trades": 9,
+          "wins": 1,
+          "losses": 8,
+          "ruleStatus": "BROKE"
+        }
+      ],
+      "byInstrument": [
+        {
+          "symbol": "NDX",
+          "trades": 30,
+          "netR": -1.07,
+          "okTrades": 17,
+          "brokeTrades": 13
+        }
+      ],
+      "darwinIA": {
+        "rating": 75.05,
+        "rank": 750,
+        "total": 8816,
+        "decReturnPct": 2.4,
+        "snapshotLabel": "Dec 18, 2026 · 14:00 UTC"
+      },
+      "notes": [
+        "First week of the 50-day reset. Sizing and the 0.4-lot NDX cap held all week; every trade had a stop on record.",
+        "Wednesday was fully clean: 5 of 5 trades OK, +3.43R.",
+        "Thursday (−3.58R) and Friday (−3.19R) both closed past the −3R daily stop; Friday gave back an early +3.73R winner across eight straight losses.",
+        "The 2-trades-per-H1-candle limit was exceeded on Monday, Tuesday, Thursday and Friday."
+      ],
+      "nextFocus": "Strict −3R hard stop for the day, max 2 trades per H1 candle, and a pause after a large winner."
+    }
+  ],
+  "trades": [
+    {
+      "id": "2026-12-04-01",
+      "weekId": "2026-12-04",
+      "date": "2026-11-30",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": 2.59,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Added to / overlapped a position already open; no stop-loss on record. Taken before the current rule set was adopted (Dec 6-8)."
+    },
+    {
+      "id": "2026-12-04-02",
+      "weekId": "2026-12-04",
+      "date": "2026-12-01",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -0.76,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Added to / overlapped a position already open; no stop-loss on record. Taken before the current rule set was adopted (Dec 6-8)."
+    },
+    {
+      "id": "2026-12-04-03",
+      "weekId": "2026-12-04",
+      "date": "2026-12-01",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -0.95,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Added to / overlapped a position already open; no stop-loss on record. Taken before the current rule set was adopted (Dec 6-8)."
+    },
+    {
+      "id": "2026-12-04-04",
+      "weekId": "2026-12-04",
+      "date": "2026-12-01",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -1.08,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Added to / overlapped a position already open; no stop-loss on record. Taken before the current rule set was adopted (Dec 6-8)."
+    },
+    {
+      "id": "2026-12-04-05",
+      "weekId": "2026-12-04",
+      "date": "2026-12-03",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": 13.59,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Entry size 1.4 lots, above the 0.4-lot NDX cap; no stop-loss on record. Taken before the current rule set was adopted (Dec 6-8)."
+    },
+    {
+      "id": "2026-12-04-06",
+      "weekId": "2026-12-04",
+      "date": "2026-12-04",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 34.54,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Entry size 1.6 lots, above the 0.4-lot NDX cap; overlapped by a later entry while still open; no stop-loss on record. Taken before the current rule set was adopted (Dec 6-8)."
+    },
+    {
+      "id": "2026-12-04-07",
+      "weekId": "2026-12-04",
+      "date": "2026-12-04",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 1.45,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Added to / overlapped a position already open; no stop-loss on record. Taken before the current rule set was adopted (Dec 6-8)."
+    },
+    {
+      "id": "2026-12-04-08",
+      "weekId": "2026-12-04",
+      "date": "2026-12-04",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 0.4,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Added to / overlapped a position already open; no stop-loss on record. Taken before the current rule set was adopted (Dec 6-8)."
+    },
+    {
+      "id": "2026-12-04-09",
+      "weekId": "2026-12-04",
+      "date": "2026-12-04",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -3.27,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Entry size 2 lots, above the 0.4-lot NDX cap; added to / overlapped a position already open. Taken before the current rule set was adopted (Dec 6-8)."
+    },
+    {
+      "id": "2026-12-04-10",
+      "weekId": "2026-12-04",
+      "date": "2026-12-04",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 11.9,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Entry size 2 lots, above the 0.4-lot NDX cap; overlapped by a later entry while still open. Taken before the current rule set was adopted (Dec 6-8)."
+    },
+    {
+      "id": "2026-12-04-11",
+      "weekId": "2026-12-04",
+      "date": "2026-12-04",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 0.63,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Added to / overlapped a position already open. Taken before the current rule set was adopted (Dec 6-8)."
+    },
+    {
+      "id": "2026-12-04-12",
+      "weekId": "2026-12-04",
+      "date": "2026-12-04",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 15.17,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Entry size 2.3 lots, above the 0.4-lot NDX cap; overlapped by a later entry while still open; no stop-loss on record. Taken before the current rule set was adopted (Dec 6-8)."
+    },
+    {
+      "id": "2026-12-04-13",
+      "weekId": "2026-12-04",
+      "date": "2026-12-04",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 0.42,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Added to / overlapped a position already open; no stop-loss on record. Taken before the current rule set was adopted (Dec 6-8)."
+    },
+    {
+      "id": "2026-12-04-14",
+      "weekId": "2026-12-04",
+      "date": "2026-12-04",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 0.3,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Added to / overlapped a position already open; no stop-loss on record. Taken before the current rule set was adopted (Dec 6-8)."
+    },
+    {
+      "id": "2026-12-11-01",
+      "weekId": "2026-12-11",
+      "date": "2026-12-07",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.57,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-02",
+      "weekId": "2026-12-11",
+      "date": "2026-12-07",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.18,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-03",
+      "weekId": "2026-12-11",
+      "date": "2026-12-07",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -0.87,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-04",
+      "weekId": "2026-12-11",
+      "date": "2026-12-07",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": 0.58,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-05",
+      "weekId": "2026-12-11",
+      "date": "2026-12-07",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -0.9,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-06",
+      "weekId": "2026-12-11",
+      "date": "2026-12-07",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": 2.3,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Third or later trade in the same H1 candle without an earlier 2R winner that hour."
+    },
+    {
+      "id": "2026-12-11-07",
+      "weekId": "2026-12-11",
+      "date": "2026-12-07",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": 0.48,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-08",
+      "weekId": "2026-12-11",
+      "date": "2026-12-07",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.92,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-09",
+      "weekId": "2026-12-11",
+      "date": "2026-12-07",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -0.88,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-10",
+      "weekId": "2026-12-11",
+      "date": "2026-12-07",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 0.05,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Third or later trade in the same H1 candle without an earlier 2R winner that hour."
+    },
+    {
+      "id": "2026-12-11-11",
+      "weekId": "2026-12-11",
+      "date": "2026-12-07",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -0.8,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-12",
+      "weekId": "2026-12-11",
+      "date": "2026-12-07",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.89,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-13",
+      "weekId": "2026-12-11",
+      "date": "2026-12-07",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 1.0,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Third or later trade in the same H1 candle without an earlier 2R winner that hour."
+    },
+    {
+      "id": "2026-12-11-14",
+      "weekId": "2026-12-11",
+      "date": "2026-12-07",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -1.11,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-15",
+      "weekId": "2026-12-11",
+      "date": "2026-12-08",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.75,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-16",
+      "weekId": "2026-12-11",
+      "date": "2026-12-08",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 1.48,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-17",
+      "weekId": "2026-12-11",
+      "date": "2026-12-08",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.91,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-18",
+      "weekId": "2026-12-11",
+      "date": "2026-12-08",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -0.8,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Overlapped by a later entry while still open."
+    },
+    {
+      "id": "2026-12-11-19",
+      "weekId": "2026-12-11",
+      "date": "2026-12-08",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.92,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Added to / overlapped a position already open."
+    },
+    {
+      "id": "2026-12-11-20",
+      "weekId": "2026-12-11",
+      "date": "2026-12-08",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -0.26,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-21",
+      "weekId": "2026-12-11",
+      "date": "2026-12-08",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -0.24,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-22",
+      "weekId": "2026-12-11",
+      "date": "2026-12-08",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -0.27,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Third or later trade in the same H1 candle without an earlier 2R winner that hour."
+    },
+    {
+      "id": "2026-12-11-23",
+      "weekId": "2026-12-11",
+      "date": "2026-12-08",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.26,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-24",
+      "weekId": "2026-12-11",
+      "date": "2026-12-08",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 1.28,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-25",
+      "weekId": "2026-12-11",
+      "date": "2026-12-09",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.92,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-26",
+      "weekId": "2026-12-11",
+      "date": "2026-12-09",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.91,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-27",
+      "weekId": "2026-12-11",
+      "date": "2026-12-09",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.42,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Overlapped by a later entry while still open."
+    },
+    {
+      "id": "2026-12-11-28",
+      "weekId": "2026-12-11",
+      "date": "2026-12-09",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.45,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Added to / overlapped a position already open."
+    },
+    {
+      "id": "2026-12-11-29",
+      "weekId": "2026-12-11",
+      "date": "2026-12-09",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 0.53,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Added to / overlapped a position already open."
+    },
+    {
+      "id": "2026-12-11-30",
+      "weekId": "2026-12-11",
+      "date": "2026-12-09",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 0.59,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Added to / overlapped a position already open."
+    },
+    {
+      "id": "2026-12-11-31",
+      "weekId": "2026-12-11",
+      "date": "2026-12-09",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.1,
+      "ruleStatus": "BROKE",
+      "ruleNote": "No stop-loss on record."
+    },
+    {
+      "id": "2026-12-11-32",
+      "weekId": "2026-12-11",
+      "date": "2026-12-09",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -0.88,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-33",
+      "weekId": "2026-12-11",
+      "date": "2026-12-09",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -0.91,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Third or later trade in the same H1 candle without an earlier 2R winner that hour; opened with less than 1R of room and carried the day past the -3R daily stop."
+    },
+    {
+      "id": "2026-12-11-34",
+      "weekId": "2026-12-11",
+      "date": "2026-12-09",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -0.87,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Third or later trade in the same H1 candle without an earlier 2R winner that hour; opened after the -3R daily stop was reached."
+    },
+    {
+      "id": "2026-12-11-35",
+      "weekId": "2026-12-11",
+      "date": "2026-12-09",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": 4.79,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Third or later trade in the same H1 candle without an earlier 2R winner that hour; opened after the -3R daily stop was reached."
+    },
+    {
+      "id": "2026-12-11-36",
+      "weekId": "2026-12-11",
+      "date": "2026-12-10",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.89,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-37",
+      "weekId": "2026-12-11",
+      "date": "2026-12-10",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -0.93,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-38",
+      "weekId": "2026-12-11",
+      "date": "2026-12-10",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": 2.58,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-39",
+      "weekId": "2026-12-11",
+      "date": "2026-12-10",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 1.12,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Overlapped by a later entry while still open; no stop-loss on record."
+    },
+    {
+      "id": "2026-12-11-40",
+      "weekId": "2026-12-11",
+      "date": "2026-12-10",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 0.91,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Added to / overlapped a position already open; no stop-loss on record."
+    },
+    {
+      "id": "2026-12-11-41",
+      "weekId": "2026-12-11",
+      "date": "2026-12-10",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 6.0,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Added to / overlapped a position already open; no stop-loss on record."
+    },
+    {
+      "id": "2026-12-11-42",
+      "weekId": "2026-12-11",
+      "date": "2026-12-10",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 7.09,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Added to / overlapped a position already open; no stop-loss on record."
+    },
+    {
+      "id": "2026-12-11-43",
+      "weekId": "2026-12-11",
+      "date": "2026-12-10",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 5.68,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Added to / overlapped a position already open."
+    },
+    {
+      "id": "2026-12-11-44",
+      "weekId": "2026-12-11",
+      "date": "2026-12-11",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": 2.2,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-45",
+      "weekId": "2026-12-11",
+      "date": "2026-12-11",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.91,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-46",
+      "weekId": "2026-12-11",
+      "date": "2026-12-11",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": 2.67,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-47",
+      "weekId": "2026-12-11",
+      "date": "2026-12-11",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -0.14,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-11-48",
+      "weekId": "2026-12-11",
+      "date": "2026-12-11",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 1.5,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-18-01",
+      "weekId": "2026-12-18",
+      "date": "2026-12-14",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -0.53,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-18-02",
+      "weekId": "2026-12-18",
+      "date": "2026-12-14",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.55,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-18-03",
+      "weekId": "2026-12-18",
+      "date": "2026-12-14",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -0.52,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Third or later trade in the same H1 candle without an earlier 2R winner that hour."
+    },
+    {
+      "id": "2026-12-18-04",
+      "weekId": "2026-12-18",
+      "date": "2026-12-15",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.87,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-18-05",
+      "weekId": "2026-12-18",
+      "date": "2026-12-15",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 0.64,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-18-06",
+      "weekId": "2026-12-18",
+      "date": "2026-12-15",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.3,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Overlapped by a later entry while still open."
+    },
+    {
+      "id": "2026-12-18-07",
+      "weekId": "2026-12-18",
+      "date": "2026-12-15",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.4,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Added to / overlapped a position already open."
+    },
+    {
+      "id": "2026-12-18-08",
+      "weekId": "2026-12-18",
+      "date": "2026-12-15",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -0.94,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Third or later trade in the same H1 candle without an earlier 2R winner that hour."
+    },
+    {
+      "id": "2026-12-18-09",
+      "weekId": "2026-12-18",
+      "date": "2026-12-15",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.92,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Third or later trade in the same H1 candle without an earlier 2R winner that hour."
+    },
+    {
+      "id": "2026-12-18-10",
+      "weekId": "2026-12-18",
+      "date": "2026-12-15",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 4.24,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Third or later trade in the same H1 candle without an earlier 2R winner that hour."
+    },
+    {
+      "id": "2026-12-18-11",
+      "weekId": "2026-12-18",
+      "date": "2026-12-15",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 0.1,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-18-12",
+      "weekId": "2026-12-18",
+      "date": "2026-12-15",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 2.33,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-18-13",
+      "weekId": "2026-12-18",
+      "date": "2026-12-16",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": 0.97,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-18-14",
+      "weekId": "2026-12-18",
+      "date": "2026-12-16",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": 0.04,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-18-15",
+      "weekId": "2026-12-18",
+      "date": "2026-12-16",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.64,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-18-16",
+      "weekId": "2026-12-18",
+      "date": "2026-12-16",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 0.01,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-18-17",
+      "weekId": "2026-12-18",
+      "date": "2026-12-16",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 3.05,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-18-18",
+      "weekId": "2026-12-18",
+      "date": "2026-12-17",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -0.9,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-18-19",
+      "weekId": "2026-12-18",
+      "date": "2026-12-17",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.92,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-18-20",
+      "weekId": "2026-12-18",
+      "date": "2026-12-17",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.83,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Third or later trade in the same H1 candle without an earlier 2R winner that hour."
+    },
+    {
+      "id": "2026-12-18-21",
+      "weekId": "2026-12-18",
+      "date": "2026-12-17",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.93,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Opened with less than 1R of room and carried the day past the -3R daily stop."
+    },
+    {
+      "id": "2026-12-18-22",
+      "weekId": "2026-12-18",
+      "date": "2026-12-18",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": 3.73,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-18-23",
+      "weekId": "2026-12-18",
+      "date": "2026-12-18",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.91,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-18-24",
+      "weekId": "2026-12-18",
+      "date": "2026-12-18",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.9,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-18-25",
+      "weekId": "2026-12-18",
+      "date": "2026-12-18",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -0.78,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Third or later trade in the same H1 candle without an earlier 2R winner that hour."
+    },
+    {
+      "id": "2026-12-18-26",
+      "weekId": "2026-12-18",
+      "date": "2026-12-18",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.82,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Third or later trade in the same H1 candle without an earlier 2R winner that hour."
+    },
+    {
+      "id": "2026-12-18-27",
+      "weekId": "2026-12-18",
+      "date": "2026-12-18",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.8,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Third or later trade in the same H1 candle without an earlier 2R winner that hour."
+    },
+    {
+      "id": "2026-12-18-28",
+      "weekId": "2026-12-18",
+      "date": "2026-12-18",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.9,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Third or later trade in the same H1 candle without an earlier 2R winner that hour."
+    },
+    {
+      "id": "2026-12-18-29",
+      "weekId": "2026-12-18",
+      "date": "2026-12-18",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.9,
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, stop on record, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2026-12-18-30",
+      "weekId": "2026-12-18",
+      "date": "2026-12-18",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -0.91,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Opened with less than 1R of room and carried the day past the -3R daily stop."
+    }
+  ]
+}

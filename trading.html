@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QRZC Trading Log — Road to DarwinIA Gold</title>
+  <meta name="description" content="Public R-only QRZC trading journal: 50-trading-day risk-engine reset toward DarwinIA Gold. Personal journal, not investment advice.">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'></svg>">
+  <link rel="stylesheet" href="css/journal.css">
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="wrap nav-inner">
+      <a class="nav-brand" href="index.html">Ian A. Peña</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="trading.html" class="active">Trading Log</a>
+        <a href="risk.html">Risk Framework</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-block">
+    <div class="wrap">
+      <div class="kicker">R-only public journal · DARWIN QRZC</div>
+      <h1>QRZC Trading Log</h1>
+      <p class="lead">
+        Road to DarwinIA Gold. This log is public because the current chapter is a
+        <strong>50-Trading-Day Risk-Engine Reset</strong>
+        (<span id="resetStart">Reset started Dec 14, 2026</span>).
+        Results are shown only in R, and rule discipline is tracked beside every trade so the process is as visible as the outcome.
+      </p>
+      <p class="lead" id="resetGoal">50 trading days · Road to DarwinIA Gold</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" id="darwinCta" href="https://www.darwinexzero.com/darwin/QRZC" target="_blank" rel="noopener">View Live QRZC Track Record on Darwinex ↗</a>
+        <a class="btn btn-ghost" href="risk.html">Read the risk framework</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div id="loadError" class="error-banner hidden" role="alert"></div>
+    </div>
+
+    <div id="journalApp" class="hidden">
+      <section class="section">
+        <div class="wrap">
+          <h2>DarwinIA Progression</h2>
+          <p class="section-lead">SILVER snapshot versus the 75.00 guaranteed allocation line. Values appear only where a logged snapshot exists.</p>
+          <div class="progress-row">
+            <div class="card">
+              <div class="stat-label">Latest SILVER snapshot</div>
+              <div class="grid-3" style="margin-top:0.8rem">
+                <div>
+                  <div class="stat-label">SILVER Rating</div>
+                  <div class="stat-value gold" id="darwinRating">—</div>
+                  <div class="stat-note" id="darwinVs">vs 75.00 allocation line</div>
+                </div>
+                <div>
+                  <div class="stat-label">Rank</div>
+                  <div class="stat-value" id="darwinRank">—</div>
+                  <div class="stat-note">DarwinIA SILVER field</div>
+                </div>
+                <div>
+                  <div class="stat-label">December return</div>
+                  <div class="stat-value" id="darwinReturn">—</div>
+                  <div class="stat-note">Month-to-date on snapshot</div>
+                </div>
+              </div>
+              <p class="delta-line" id="darwinSnap"></p>
+            </div>
+            <div class="card">
+              <div class="stat-label">From the prior logged snapshot</div>
+              <p class="delta-line" id="darwinPrev" style="margin-top:0.8rem"></p>
+              <p class="stat-note">The Dec 18 snapshot is labeled 14:00 UTC, before Friday’s session close. A post-Friday rating was not yet verified.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <h2>Latest Week, Pinned</h2>
+          <p class="section-lead">First week of the 50-day reset. Headline R stats stay pinned here; the weekly card opens full size on click.</p>
+          <div class="week-pin">
+            <div class="card">
+              <div class="stat-label">Pinned week</div>
+              <div class="stat-value" id="pinLabel">—</div>
+              <div class="stat-grid">
+                <div class="mini-stat">
+                  <div class="stat-label">Net R</div>
+                  <div class="stat-value" id="pinNet">—</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="stat-label">Trades</div>
+                  <div class="stat-value" id="pinTrades">—</div>
+                  <div class="stat-note" id="pinRecord"></div>
+                </div>
+                <div class="mini-stat">
+                  <div class="stat-label">Win rate</div>
+                  <div class="stat-value" id="pinWinRate">—</div>
+                </div>
+              </div>
+              <div class="contrast">
+                <div class="card contrast-card ok">
+                  <div class="stat-label">Rules OK</div>
+                  <div class="stat-value" id="pinOk">—</div>
+                </div>
+                <div class="card contrast-card broke">
+                  <div class="stat-label">Rule breaks</div>
+                  <div class="stat-value" id="pinBroke">—</div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="stat-label">Weekly card</div>
+              <p class="stat-note">Click to expand the sanitized R-only card.</p>
+              <img class="card-thumb" id="pinCard" alt="Latest weekly performance card">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <h2>Interactive Analytics</h2>
+          <p class="section-lead">Cumulative R and drawdown, rebuilt from the trade log. Filter by rule compliance, period, and instrument. Hover a point for trade detail.</p>
+
+          <div class="controls">
+            <div class="control-group">
+              <div class="control-label">Rule compliance</div>
+              <div class="seg" id="ruleFilters">
+                <button type="button" data-rule="all" class="active">All Trades</button>
+                <button type="button" data-rule="ok">Rules OK Only</button>
+                <button type="button" data-rule="broke">Rule Breaks Only</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <div class="control-label">Timeframe</div>
+              <div class="seg" id="periodFilters">
+                <button type="button" data-period="all" class="active">All Logged (3 Weeks)</button>
+                <button type="button" data-period="reset">50-Day Reset Only (Dec 14+)</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <div class="control-label">Instrument</div>
+              <div class="seg" id="instrumentFilters"></div>
+            </div>
+          </div>
+
+          <div class="contrast">
+            <div class="card contrast-card ok">
+              <div class="stat-label">Rules OK</div>
+              <div class="stat-value" id="okNet">—</div>
+              <div class="stat-note" id="okCount"></div>
+            </div>
+            <div class="card contrast-card broke">
+              <div class="stat-label">Rule breaks</div>
+              <div class="stat-value" id="brokeNet">—</div>
+              <div class="stat-note" id="brokeCount"></div>
+            </div>
+          </div>
+          <p class="stat-note">All-logged totals include the pre-rules week of Nov 30 – Dec 4. Use 50-Day Reset Only to isolate Dec 14 onward, where OK and BROKE results separate cleanly.</p>
+
+          <div class="chart-wrap" id="chartWrap">
+            <div class="chart-legend">
+              <span><i class="swatch" style="background:#f5c26b"></i>Cumulative R</span>
+              <span><i class="swatch" style="background:#3ecf8e"></i>OK</span>
+              <span><i class="swatch" style="background:#e8452c"></i>BROKE / drawdown</span>
+            </div>
+            <svg id="equityChart" viewBox="0 0 920 340" role="img" aria-label="Cumulative R equity curve and drawdown"></svg>
+            <div id="chartTooltip" class="tooltip hidden"></div>
+          </div>
+          <p class="filter-status" id="filterStatus"></p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <h2>Weekly Archive</h2>
+          <p class="section-lead">Newest week first. Expand a week for day-by-day R, process notes, next focus, and the full sanitized card. Nov 30 – Dec 4 is flagged as a pre-rules regime.</p>
+          <div class="week-list" id="weekList"></div>
+        </div>
+      </section>
+
+      <section class="section newsletter">
+        <div class="wrap">
+          <div class="card">
+            <h2>Monthly QRZC Performance &amp; Discipline Note</h2>
+            <p class="section-lead">A short personal journal note on process, rule compliance, and R. This is not investment advice and not a solicitation.</p>
+            <form id="newsletterForm">
+              <input id="newsletterEmail" type="email" name="email" placeholder="Email address" autocomplete="email" required>
+              <button class="btn btn-primary" type="submit">Subscribe</button>
+            </form>
+            <p class="placeholder-note">Form endpoint is not configured yet. Subscribe currently falls back to email. Ian can plug in Buttondown, Kit, or a Cloudflare Worker in the config block below.</p>
+            <p class="form-status" id="formStatus" role="status"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Weekly card">
+    <button class="lightbox-close" id="lightboxClose" type="button">Close</button>
+    <img id="lightboxImg" alt="Weekly performance card">
+  </div>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Ian A. Peña · Massachusetts</span>
+      <span><a href="https://x.com/ianapena" target="_blank" rel="noopener">@ianapena</a> · <a href="https://github.com/IanAPena/ianapena-com" target="_blank" rel="noopener">View Source on GitHub</a></span>
+      <span class="footer-note">Personal trading journal · Not investment advice · Past performance is not indicative of future results</span>
+    </div>
+  </footer>
+
+  <script>
+    // Configurable newsletter endpoint.
+    // Leave empty to keep the mailto fallback.
+    // Plug in a Buttondown, Kit, or Cloudflare Worker form URL, for example:
+    // window.QRZC_NEWSLETTER_ENDPOINT = "https://example.com/subscribe";
+    window.QRZC_NEWSLETTER_ENDPOINT = "";
+  </script>
+  <script src="js/trading.js"></script>
+</body>
+</html>
