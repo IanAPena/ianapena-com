@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QRZC Risk Framework — Position Sizing &amp; Stops</title>
+  <meta name="description" content="QRZC risk framework: fixed 1R unit risk, instrument caps, execution playbooks, and hard guardrails. Personal journal, not investment advice.">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'></svg>">
+  <link rel="stylesheet" href="css/journal.css">
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="wrap nav-inner">
+      <a class="nav-brand" href="index.html">Ian A. Peña</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="trading.html">Trading Log</a>
+        <a href="risk.html" class="active">Risk Framework</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-block">
+    <div class="wrap">
+      <div class="kicker">R-only rules · DARWIN QRZC</div>
+      <h1>QRZC Risk Framework</h1>
+      <p class="lead">
+        Position sizing and stops for the public QRZC journal. Every rule below is written in R.
+        The 50-trading-day reset that began Dec 14, 2026 exists to keep this framework intact while the DARWIN risk engine evaluates the track record.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="trading.html">See live rule-compliance log →</a>
+        <a class="btn btn-ghost" href="https://www.darwinexzero.com/darwin/QRZC" target="_blank" rel="noopener">View Live QRZC Track Record on Darwinex ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <h2>Unit Risk</h2>
+        <p class="section-lead">One number governs every entry.</p>
+        <div class="card rule-card">
+          <h3>Fixed 1R per trade</h3>
+          <ul>
+            <li>1R is 0.5% of account equity.</li>
+            <li>Position size scales proportionally as equity changes.</li>
+            <li>Size is never scaled up just because external capital is allocated.</li>
+            <li>Wins, losses, and weekly recaps are reported in R so weeks stay comparable.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Approved Instruments and Exposure Caps</h2>
+        <p class="section-lead">Only these markets are in the current playbook.</p>
+        <div class="grid-2">
+          <div class="card rule-card">
+            <h3>Approved list</h3>
+            <ul>
+              <li>NDX</li>
+              <li>AUD/JPY</li>
+              <li>EUR/USD</li>
+              <li>GBP/USD</li>
+            </ul>
+          </div>
+          <div class="card rule-card">
+            <h3>Hard nominal exposure cap</h3>
+            <ul>
+              <li>About 3× account equity, rechecked weekly.</li>
+              <li>The cap is a ceiling, not a target.</li>
+              <li>If a setup cannot be sized inside 1R and the cap, it is skipped.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Execution Playbooks</h2>
+        <p class="section-lead">Each trade is tagged pre-entry as Scalp or Swing. The tag chooses the stop and the exit path. Risk stays 1R either way.</p>
+        <div class="playbook">
+          <div class="card rule-card">
+            <h3>Scalp</h3>
+            <div class="play-step"><div class="step-num">1</div><div>Tight structure stop. Size the position so that stop equals 1R.</div></div>
+            <div class="play-step"><div class="step-num">2</div><div>Take 50% off at 1R.</div></div>
+            <div class="play-step"><div class="step-num">3</div><div>Move the stop on the remainder to −0.5R.</div></div>
+            <div class="play-step"><div class="step-num">4</div><div>Take the final 50% off at 2R.</div></div>
+          </div>
+          <div class="card rule-card">
+            <h3>Swing · H1 and Daily aligned</h3>
+            <div class="play-step"><div class="step-num">1</div><div>Wider structure stop, sized down so risk stays 1R.</div></div>
+            <div class="play-step"><div class="step-num">2</div><div>Take 50% off at 1R.</div></div>
+            <div class="play-step"><div class="step-num">3</div><div>Move the stop on the remainder to −0.5R.</div></div>
+            <div class="play-step"><div class="step-num">4</div><div>Trail the runner behind the prior H1 candle.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Hard Guardrails</h2>
+        <p class="section-lead">These are done-or-not rules. A breach is logged as BROKE on the trading journal.</p>
+        <div class="guard">
+          <div class="card rule-card">
+            <h3>One position at a time</h3>
+            <p>Split tickets opened together for sizing count as one entry. No DCA. No adding or stacking into winners or losers. No new entry while a runner is open.</p>
+          </div>
+          <div class="card rule-card">
+            <h3>Max 2 trades per H1 candle</h3>
+            <p>A third trade in the same H1 candle is unlocked only if an earlier trade that hour hits the full 2R take-profit. A 1R partial does not unlock it.</p>
+          </div>
+          <div class="card rule-card">
+            <h3>Hard −3R daily stop</h3>
+            <p>When the day reaches −3R, trading is done. No exceptions, including after a large winner or a late session recovery attempt.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>DARWIN Risk Engine Alignment</h2>
+        <p class="section-lead">QRZC is evaluated as a DARWIN. The risk engine cares about consistency of risk, not a single large week.</p>
+        <div class="card rule-card">
+          <ul>
+            <li>Fixed nominal leverage keeps exposure from jumping around as the DARWIN is quoted.</li>
+            <li>A stop on every entry, plus the −3R daily stop, keeps left-tail days from rewriting VaR.</li>
+            <li>Steady trade duration and one-position discipline protect D-Leverage from sudden spikes.</li>
+            <li>The public log records OK versus BROKE so rule drift is visible next to R.</li>
+          </ul>
+          <p style="margin-top:1rem">
+            <a href="trading.html">See live rule-compliance log →</a>
+            ·
+            <a href="https://www.darwinexzero.com/darwin/QRZC" target="_blank" rel="noopener">Live QRZC track record on Darwinex ↗</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Ian A. Peña · Massachusetts</span>
+      <span><a href="https://x.com/ianapena" target="_blank" rel="noopener">@ianapena</a> · <a href="https://github.com/IanAPena/ianapena-com" target="_blank" rel="noopener">View Source on GitHub</a></span>
+      <span class="footer-note">Personal trading journal · Not investment advice · Past performance is not indicative of future results</span>
+    </div>
+  </footer>
+</body>
+</html>
