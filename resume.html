@@ -152,12 +152,44 @@
       color: var(--red);
       margin-bottom: 6px;
     }
+    .milestone-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .company-logo {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      max-width: 100%;
+      padding: 7px 10px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .company-logo img {
+      display: block;
+      height: 20px;
+      width: auto;
+      max-width: min(100%, 210px);
+      object-fit: contain;
+      opacity: 0.78;
+      transition: opacity 0.2s ease;
+    }
+    .milestone:hover .company-logo img,
+    .company-logo:hover img {
+      opacity: 1;
+    }
     .milestone h2 {
       font-family: "Bangers", "Impact", sans-serif;
       font-size: 1.85rem;
       letter-spacing: 0.03em;
       color: var(--text);
-      margin-bottom: 8px;
+      margin-bottom: 0;
     }
     .role {
       color: var(--accent);
@@ -212,6 +244,14 @@
       gap: 20px;
       flex-wrap: wrap;
     }
+    @media (max-width: 520px) {
+      .wrap { padding: 40px 16px 64px; }
+      .timeline { padding-left: 28px; }
+      .milestone { padding: 22px 18px; }
+      .milestone h2 { font-size: 1.55rem; }
+      .company-logo { height: 36px; padding: 6px 8px; }
+      .company-logo img { height: 18px; max-width: min(100%, 190px); }
+    }
   </style>
 </head>
 <body>
@@ -235,10 +275,15 @@
 
       <article class="milestone" id="mainstream">
         <span class="period">2012–2015</span>
-        <h2>Mainstream Global</h2>
+        <div class="milestone-head">
+          <span class="company-logo">
+            <img src="assets/logos/mainstream-global.svg" alt="" width="118" height="22" />
+          </span>
+          <h2>Mainstream Global</h2>
+        </div>
         <div class="role">IT Asset Disposition &amp; Hardware Lifecycle Operations</div>
         <p>Built foundational discipline in asset chain-of-custody, hardware diagnostics, and structured operational workflows for enterprise technology recovery.</p>
-        <button class="details-toggle" type="button">Toggle Highlights</button>
+        <button class="details-toggle" type="button" aria-expanded="false">Show Highlights</button>
         <ul class="details-list">
           <li>Managed end-to-end intake, triage, and auditability for enterprise hardware batches.</li>
           <li>Standardized quality verification and data-sanitization compliance checkpoints.</li>
@@ -247,10 +292,15 @@
 
       <article class="milestone" id="family-dollar">
         <span class="period">2015–2018</span>
-        <h2>Family Dollar</h2>
+        <div class="milestone-head">
+          <span class="company-logo">
+            <img src="assets/logos/family-dollar.svg" alt="" width="148" height="22" />
+          </span>
+          <h2>Family Dollar</h2>
+        </div>
         <div class="role">High-Velocity Retail Operations &amp; Inventory Control</div>
         <p>Led store-level execution, inventory integrity, and team coordination under tight margin and throughput constraints.</p>
-        <button class="details-toggle" type="button">Toggle Highlights</button>
+        <button class="details-toggle" type="button" aria-expanded="false">Show Highlights</button>
         <ul class="details-list">
           <li>Reduced shrink and discrepancy rates through disciplined cycle counts and receiving audits.</li>
           <li>Trained associates on point-of-sale reliability, safety, and peak-volume execution.</li>
@@ -259,10 +309,15 @@
 
       <article class="milestone" id="tesla">
         <span class="period">2018–2026</span>
-        <h2>Tesla</h2>
+        <div class="milestone-head">
+          <span class="company-logo">
+            <img src="assets/logos/tesla.svg" alt="" width="148" height="22" />
+          </span>
+          <h2>Tesla</h2>
+        </div>
         <div class="role">Production, Quality &amp; Systems Operations</div>
         <p>Drove root-cause analysis, process reliability, and cross-functional escalation across high-throughput EV operations and service readiness.</p>
-        <button class="details-toggle" type="button">Toggle Highlights</button>
+        <button class="details-toggle" type="button" aria-expanded="false">Show Highlights</button>
         <ul class="details-list">
           <li>Partnered with engineering and quality teams to isolate recurring failure modes and tighten containment.</li>
           <li>Maintained operational continuity, safety governance, and KPI visibility across shifts.</li>
@@ -271,10 +326,12 @@
 
       <article class="milestone" id="governance">
         <span class="period">Ongoing</span>
-        <h2>Ongoing Systems &amp; Risk Governance</h2>
+        <div class="milestone-head">
+          <h2>Ongoing Systems &amp; Risk Governance</h2>
+        </div>
         <div class="role">Resilience Architecture, Auditability &amp; Control Frameworks</div>
         <p>Designing durable operational systems with explicit risk boundaries, observability, and repeatable governance across technical and human workflows.</p>
-        <button class="details-toggle" type="button">Toggle Highlights</button>
+        <button class="details-toggle" type="button" aria-expanded="false">Show Highlights</button>
         <ul class="details-list">
           <li>Focus on failure-mode prevention, clear escalation paths, and verifiable compliance trails.</li>
           <li>Building lightweight, inspectable web and operational tooling.</li>
@@ -283,7 +340,7 @@
     </main>
 
     <footer>
-      <span>Ian A. Pena</span>
+      <span>Ian A. Peña</span>
       <div class="footer-links">
         <a href="https://x.com/ianapena" target="_blank" rel="noopener noreferrer">@ianapena</a>
         <a href="https://github.com/IanAPena/ianapena-com" target="_blank" rel="noopener noreferrer">View Source on GitHub</a>
@@ -329,7 +386,11 @@
     milestones.forEach((m) => {
       observer.observe(m);
       const btn = m.querySelector(".details-toggle");
-      btn.addEventListener("click", () => m.classList.toggle("expanded"));
+      btn.addEventListener("click", () => {
+        const expanded = m.classList.toggle("expanded");
+        btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+        btn.textContent = expanded ? "Hide Highlights" : "Show Highlights";
+      });
     });
 
     window.addEventListener("scroll", updateScroll, { passive: true });
