@@ -215,6 +215,38 @@
       color: var(--accent);
     }
 
+    /* Desktop: fit hero, directory, and footer in one viewport.
+       If the window is shorter than the content, the page still grows and scrolls. */
+    @media (min-width: 769px) {
+      .page-content {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .hero {
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: none;
+      }
+
+      .copy {
+        padding: clamp(1.75rem, 5vh, 4rem) 0 clamp(1.25rem, 3vh, 2.5rem);
+      }
+
+      .directory {
+        flex: 0 0 auto;
+        padding: clamp(0.75rem, 2.2vh, 2rem) 0 clamp(1rem, 2.8vh, 2.25rem);
+      }
+
+      footer {
+        flex: 0 0 auto;
+        margin-top: auto;
+        padding: 1.15rem 0 1.35rem;
+      }
+    }
+
     /* Mobile: switch to Clear Glass */
     @media (max-width: 768px) {
       :root {
