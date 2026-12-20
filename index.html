@@ -3,29 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
   <title>Ian A. Peña</title>
   <style>
     :root {
-      --bg: #05070c;
-      --border: #1e2638;
-      --text: #e6ecf5;
-      --muted: #8c98ad;
+      --bg: #000000;
+      --glass-bg: rgba(12, 12, 14, 0.58);
+      --glass-hover: rgba(28, 28, 32, 0.72);
+      --glass-blur: blur(24px) saturate(160%);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --divider: rgba(255, 255, 255, 0.08);
+      --text: #f5f5f7;
+      --muted: #86868b;
       --accent: #f5c26b;
       --red: #e8452c;
     }
+
     * { box-sizing: border-box; }
-    body {
+
+    html, body {
       margin: 0;
-      background: var(--bg);
+      padding: 0;
+      background-color: #000000;
       color: var(--text);
-      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.47;
+      min-height: 100%;
     }
 
-    /* Shared container so hero text & directory align on the exact same left edge */
+    /* Pinned liquid-glass video backdrop (fades to pure #000000 on scroll) */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: #000000 url(hero-bg.jpg) right 15% / cover no-repeat;
+      pointer-events: none;
+      will-change: opacity;
+      overflow: hidden;
+    }
+
+    .bg-layer video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right 15%;
+      display: block;
+    }
+
+    .bg-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.72) 40%, rgba(0, 0, 0, 0.14) 76%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.45) 55%, #000000 100%);
+    }
+
+    .page-content {
+      position: relative;
+      z-index: 2;
+    }
+
     .wrap {
-      max-width: 1200px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 0 5vw;
       width: 100%;
@@ -33,209 +76,331 @@
 
     /* Hero */
     .hero {
-      position: relative;
       min-height: 58vh;
       max-height: 620px;
-      background: url(hero-bg.jpg) right 12% / cover no-repeat;
       display: flex;
       align-items: center;
-      border-bottom: 1px solid var(--border);
     }
-    .hero:before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        90deg,
-        rgba(5,7,12,.94) 0%,
-        rgba(5,7,12,.72) 38%,
-        rgba(5,7,12,.12) 68%
-      );
-    }
+
     .copy {
-      position: relative;
-      max-width: 520px;
-      padding: 3rem 0;
+      max-width: 540px;
+      padding: 4rem 0 2.5rem;
     }
+
     h1 {
       font-family: "Bangers", "Impact", sans-serif;
-      font-size: clamp(2.8rem, 5.2vw, 4.6rem);
+      font-size: clamp(3rem, 5.8vw, 4.9rem);
       line-height: 1.02;
       white-space: nowrap;
-      margin: 0 0 .3em;
-      letter-spacing: .04em;
-      color: #fff;
+      margin: 0 0 0.28em;
+      letter-spacing: 0.04em;
+      color: #ffffff;
       -webkit-text-stroke: 2px #0a0f1f;
       text-shadow: 4px 4px 0 var(--red), 7px 7px 0 #0a0f1f;
-      transform: skew(-4deg);
+      transform: skew(-3deg);
     }
+
     .lead {
-      font-size: clamp(1rem, 1.2vw, 1.12rem);
-      line-height: 1.6;
-      color: #dfe6f0;
+      font-size: clamp(1.05rem, 1.3vw, 1.18rem);
+      font-weight: 400;
+      line-height: 1.52;
+      letter-spacing: -0.01em;
+      color: rgba(245, 245, 247, 0.85);
       margin: 0;
     }
+
     .lead a {
       color: var(--accent);
-      font-weight: 600;
+      font-weight: 500;
       text-decoration: none;
-      border-bottom: 2px solid rgba(245,194,107,.5);
+      border-bottom: 1.5px solid rgba(245, 194, 107, 0.45);
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
-    .lead a:hover { color: #fff; border-color: #fff; }
 
-    /* Berkshire-style direct directory */
-    .directory {
-      padding: 2.5rem 0 3.5rem;
+    .lead a:hover {
+      color: #ffffff;
+      border-color: #ffffff;
     }
+
+    /* Liquid-glass directory */
+    .directory {
+      padding: 2rem 0 5rem;
+    }
+
     .dir-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 2rem 4rem;
+      gap: 2.25rem;
     }
+
     .dir-group h2 {
-      font-size: .78rem;
+      font-size: 0.78rem;
+      font-weight: 500;
       text-transform: uppercase;
-      letter-spacing: .12em;
-      color: var(--muted);
-      margin: 0 0 .75rem;
-      padding-bottom: .5rem;
-      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.08em;
+      color: rgba(245, 245, 247, 0.55);
+      margin: 0 0 0.75rem 1rem;
     }
+
     .dir-list {
       list-style: none;
       margin: 0;
       padding: 0;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     }
+
     .dir-list li {
-      border-bottom: 1px solid rgba(30,38,56,.6);
+      position: relative;
     }
+
+    .dir-list li:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 1.25rem;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--divider);
+    }
+
     .dir-list a {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       gap: 1rem;
-      padding: .85rem .2rem;
+      padding: 1.1rem 1.25rem;
       text-decoration: none;
       color: var(--text);
-      transition: color .15s ease, transform .15s ease;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
+
     .dir-list a:hover {
+      background: var(--glass-hover);
       color: var(--accent);
-      transform: translateX(4px);
     }
+
     .link-title {
-      font-weight: 600;
-      font-size: 1rem;
+      font-weight: 500;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
     }
+
     .link-meta {
-      font-size: .85rem;
+      font-size: 0.84rem;
       color: var(--muted);
       text-align: right;
       white-space: nowrap;
     }
 
+    /* Footer */
     footer {
-      border-top: 1px solid var(--border);
-      padding: 1.5rem 0 2.5rem;
-      font-size: .85rem;
+      border-top: 1px solid var(--divider);
+      padding: 1.75rem 0 3.5rem;
+      font-size: 0.82rem;
       color: var(--muted);
+      background: rgba(0, 0, 0, 0.72);
     }
+
     .footer-inner {
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 1rem;
     }
-    footer a { color: var(--muted); text-decoration: none; }
-    footer a:hover { color: var(--accent); }
 
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+
+    /* Desktop: fit hero, directory, and footer in one viewport.
+       If the window is shorter than the content, the page still grows and scrolls. */
+    @media (min-width: 769px) {
+      .page-content {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .hero {
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: none;
+      }
+
+      .copy {
+        padding: clamp(1.75rem, 5vh, 4rem) 0 clamp(1.25rem, 3vh, 2.5rem);
+      }
+
+      .directory {
+        flex: 0 0 auto;
+        padding: clamp(0.75rem, 2.2vh, 2rem) 0 clamp(1rem, 2.8vh, 2.25rem);
+      }
+
+      footer {
+        flex: 0 0 auto;
+        margin-top: auto;
+        padding: 1.15rem 0 1.35rem;
+      }
+    }
+
+    /* Mobile: switch to Clear Glass */
     @media (max-width: 768px) {
-      .hero { min-height: 56vh; align-items: flex-end; background-position: 75% top; }
-      .hero:before { background: linear-gradient(0deg, rgba(5,7,12,.94) 0%, rgba(5,7,12,.45) 55%, rgba(5,7,12,.1) 100%); }
-      .copy { max-width: none; padding: 2.5rem 0 2rem; }
+      :root {
+        --glass-bg: rgba(255, 255, 255, 0.05);
+        --glass-hover: rgba(255, 255, 255, 0.12);
+        --glass-blur: blur(14px) saturate(140%);
+        --glass-border: rgba(255, 255, 255, 0.16);
+      }
+      .bg-layer,
+      .bg-layer video {
+        background-position: 75% top;
+        object-position: 75% top;
+      }
+      .bg-scrim {
+        background:
+          linear-gradient(0deg, #000000 0%, rgba(0, 0, 0, 0.78) 46%, rgba(0, 0, 0, 0.16) 100%);
+      }
+      .hero {
+        min-height: 54vh;
+        align-items: flex-end;
+      }
+      .copy {
+        max-width: none;
+        padding: 3rem 0 2rem;
+      }
       h1 { white-space: normal; }
-      .dir-grid { grid-template-columns: 1fr; gap: 2rem; }
-      .link-meta { white-space: normal; }
+      .dir-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .dir-list a {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
+      }
+      .link-meta {
+        text-align: left;
+        white-space: normal;
+      }
+    }
+
+    /* Respect reduced-motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      .bg-layer video {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
 
-  <section class="hero">
-    <div class="wrap">
-      <div class="copy">
-        <h1>Ian A. Peña</h1>
-        <p class="lead">
-          Ten-plus years running operations, delivery, and PMO programs—from retail and reverse logistics to Tesla.
-          I build AI-enabled workflows, small-business tools, and a puzzle battle game live at
-          <a href="https://duelcasters.com" target="_blank" rel="noopener">duelcasters.com</a>.
-        </p>
-      </div>
-    </div>
-  </section>
+  <div class="bg-layer" id="bgLayer" aria-hidden="true">
+    <video autoplay loop muted playsinline poster="hero-bg.jpg">
+      <source src="hero-cinemagraph-dramatic.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="bg-scrim" aria-hidden="true"></div>
 
-  <main class="directory">
-    <div class="wrap">
-      <div class="dir-grid">
-
-        <div class="dir-group">
-          <h2>Work &amp; Builds</h2>
-          <ul class="dir-list">
-            <li>
-              <a href="resume.html">
-                <span class="link-title">Resume &amp; Experience</span>
-                <span class="link-meta">Ops &amp; PMO · Tesla, ISO 9001</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://duelcasters.com" target="_blank" rel="noopener">
-                <span class="link-title">duelcasters.com</span>
-                <span class="link-meta">Browser Puzzle Game · AI &amp; 3D Art</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://thecscharp.com" target="_blank" rel="noopener">
-                <span class="link-title">thecscharp.com</span>
-                <span class="link-meta">Artist Site &amp; Promo Ops · @cscharp</span>
-              </a>
-            </li>
-          </ul>
+  <div class="page-content">
+    <section class="hero">
+      <div class="wrap">
+        <div class="copy">
+          <h1>Ian A. Peña</h1>
+          <p class="lead">
+            Ten-plus years running operations, delivery, and PMO programs—from retail and reverse logistics to Tesla.
+            I build AI-enabled workflows, small-business tools, and a puzzle battle game live at
+            <a href="https://duelcasters.com" target="_blank" rel="noopener">duelcasters.com</a>.
+          </p>
         </div>
-
-        <div class="dir-group">
-          <h2>Trading &amp; Notes</h2>
-          <ul class="dir-list">
-            <li>
-              <a href="trading.html">
-                <span class="link-title">Trading Log</span>
-                <span class="link-meta">Session &amp; Weekly Recaps</span>
-              </a>
-            </li>
-            <li>
-              <a href="risk.html">
-                <span class="link-title">Risk Framework</span>
-                <span class="link-meta">Position Sizing &amp; Stops</span>
-              </a>
-            </li>
-            <li>
-              <a href="mailto:ian@ianapena.com">
-                <span class="link-title">Contact</span>
-                <span class="link-meta">ian@ianapena.com</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
       </div>
-    </div>
-  </main>
+    </section>
 
-  <footer>
-    <div class="wrap footer-inner">
-      <span>Ian A. Peña · Massachusetts</span>
-      <span><a href="https://x.com/ianapena" target="_blank" rel="noopener">@ianapena</a> · <a href="https://github.com/IanAPena/ianapena-com" target="_blank" rel="noopener">View Source on GitHub</a></span>
-    </div>
-  </footer>
+    <main class="directory">
+      <div class="wrap">
+        <div class="dir-grid">
+
+          <div class="dir-group">
+            <h2>Work &amp; Builds</h2>
+            <ul class="dir-list">
+              <li>
+                <a href="resume.html">
+                  <span class="link-title">Resume &amp; Experience</span>
+                  <span class="link-meta">Ops &amp; PMO · Tesla, ISO 9001</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://duelcasters.com" target="_blank" rel="noopener">
+                  <span class="link-title">duelcasters.com</span>
+                  <span class="link-meta">Browser Puzzle Game · AI &amp; 3D Art</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://thecscharp.com" target="_blank" rel="noopener">
+                  <span class="link-title">thecscharp.com</span>
+                  <span class="link-meta">Artist Site &amp; Promo Ops · @cscharp</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="dir-group">
+            <h2>Trading &amp; Notes</h2>
+            <ul class="dir-list">
+              <li>
+                <a href="trading.html">
+                  <span class="link-title">Trading Log</span>
+                  <span class="link-meta">Session &amp; Weekly Recaps</span>
+                </a>
+              </li>
+              <li>
+                <a href="risk.html">
+                  <span class="link-title">Risk Framework</span>
+                  <span class="link-meta">Position Sizing &amp; Stops</span>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:ian@ianapena.com">
+                  <span class="link-title">Contact</span>
+                  <span class="link-meta">ian@ianapena.com</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>Ian A. Peña · Massachusetts</span>
+        <span><a href="https://x.com/ianapena" target="_blank" rel="noopener">@ianapena</a> · <a href="https://github.com/IanAPena/ianapena-com" target="_blank" rel="noopener">View Source on GitHub</a></span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Smoothly fade the pinned hero background into pure #000000 as you scroll
+    const bgLayer = document.getElementById('bgLayer');
+    const fadeDistance = 520;
+    window.addEventListener('scroll', () => {
+      const opacity = Math.max(0, 1 - window.scrollY / fadeDistance);
+      bgLayer.style.opacity = opacity.toFixed(3);
+    }, { passive: true });
+  </script>
 
 </body>
 </html>
