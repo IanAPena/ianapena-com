@@ -553,29 +553,28 @@
     els.newsletterForm.addEventListener("submit", function (event) {
       event.preventDefault();
       var email = els.newsletterEmail.value.trim();
-      var endpoint = window.QRZC_NEWSLETTER_ENDPOINT || "";
       if (!email) {
         els.formStatus.textContent = "Enter an email address to subscribe.";
         return;
       }
-      if (!endpoint) {
-        var subject = encodeURIComponent("QRZC journal updates");
-        var body = encodeURIComponent("Please add " + email + " to the monthly QRZC performance and discipline note.");
-        window.location.href = "mailto:ian@ianapena.com?subject=" + subject + "&body=" + body;
-        els.formStatus.textContent = "Thanks. Your email app should open to finish subscribing.";
-        return;
-      }
-      els.formStatus.textContent = "Submitting…";
-      fetch(endpoint, {
+      fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ email: email, source: "qrzc-journal" })
+        body: JSON.stringify({ email: email, source: "trading" })
       }).then(function (res) {
+        if (res.status === 400) {
+          els.formStatus.textContent = "Enter a valid email address.";
+          return null;
+        }
         if (!res.ok) throw new Error("Subscribe request failed");
-        els.formStatus.textContent = "Thanks. You are on the list for the monthly journal note.";
+        return res.json();
+      }).then(function (data) {
+        if (!data) return;
+        if (data.ok !== true) throw new Error("Subscribe request failed");
+        els.formStatus.textContent = "You're subscribed.";
         els.newsletterForm.reset();
       }).catch(function () {
-        els.formStatus.textContent = "Could not subscribe right now. Email ian@ianapena.com instead.";
+        els.formStatus.textContent = "Could not subscribe right now. Please try again.";
       });
     });
   }
