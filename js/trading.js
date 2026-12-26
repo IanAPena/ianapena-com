@@ -562,7 +562,7 @@
         var subject = encodeURIComponent("QRZC journal updates");
         var body = encodeURIComponent("Please add " + email + " to the monthly QRZC performance and discipline note.");
         window.location.href = "mailto:ian@ianapena.com?subject=" + subject + "&body=" + body;
-        els.formStatus.textContent = "No form endpoint is configured yet, so this opened a mailto fallback. Plug in Buttondown, Kit, or a Cloudflare Worker URL in trading.html.";
+        els.formStatus.textContent = "Thanks. Your email app should open to finish subscribing.";
         return;
       }
       els.formStatus.textContent = "Submitting…";
@@ -575,7 +575,7 @@
         els.formStatus.textContent = "Thanks. You are on the list for the monthly journal note.";
         els.newsletterForm.reset();
       }).catch(function () {
-        els.formStatus.textContent = "Could not reach the form endpoint. Email ian@ianapena.com instead.";
+        els.formStatus.textContent = "Could not subscribe right now. Email ian@ianapena.com instead.";
       });
     });
   }
