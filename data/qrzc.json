@@ -297,10 +297,10 @@
       "avgWinR": 1.15,
       "avgLossR": -0.8,
       "profitFactor": 0.48,
-      "okTrades": 14,
-      "brokeTrades": 2,
-      "okR": -3.29,
-      "brokeR": -1.68,
+      "okTrades": 15,
+      "brokeTrades": 1,
+      "okR": -4.1,
+      "brokeR": -0.86,
       "days": [
         {
           "date": "2026-12-21",
@@ -327,7 +327,7 @@
           "trades": 4,
           "wins": 1,
           "losses": 3,
-          "ruleStatus": "BROKE"
+          "ruleStatus": "OK"
         },
         {
           "date": "2026-12-24",
@@ -353,8 +353,8 @@
           "symbol": "NDX",
           "trades": 16,
           "netR": -4.97,
-          "okTrades": 14,
-          "brokeTrades": 2
+          "okTrades": 15,
+          "brokeTrades": 1
         }
       ],
       "darwinIA": {
@@ -365,13 +365,12 @@
         "snapshotLabel": "Dec 25, 2026 · 7:00 PM ET"
       },
       "notes": [
-        "Week net −4.97R on 16 NDX trades (4W / 12L). Every entry was 0.4 lots or less, and no day came near the −3R daily stop.",
-        "Tuesday was fully clean: 5 of 5 trades OK, −0.16R, including Monday’s two evening entries that count as Tuesday.",
-        "Monday’s 9:56 AM ET long was the third entry in the 09:00 H1 candle, past the 2-trades-per-H1 limit. Monday finished −2.72R (2W / 5L).",
-        "Wednesday’s 1:33 PM ET short had another 0.2 added at 1:36 PM, breaking the no-adding rule. Wednesday finished −2.09R.",
+        "Week net −4.97R on 16 NDX trades (4W / 12L). Every trade stayed within 0.4 lots and 1R risk, and no day came near the −3R daily stop.",
+        "Both Tuesday (5 of 5 OK, −0.16R, including Monday’s two evening entries) and Wednesday (4 of 4 OK, −2.09R) were fully compliant.",
+        "Only rule break all week: Monday’s 9:56 AM ET long was the third entry in the 09:00 H1 candle, past the 2-trades-per-H1 limit. Monday finished −2.72R (2W / 5L).",
         "No QRZC trades are logged for Thursday Dec 24 or Friday Dec 25; Friday’s market was closed for Christmas."
       ],
-      "nextFocus": "Max 2 trades per H1 candle, one entry with no second entry added later, and keep Tuesday’s clean process as the default."
+      "nextFocus": "Hold the 2-trades-per-H1 cap and keep Tuesday–Wednesday’s 100% compliant execution as the default."
     }
   ],
   "trades": [
@@ -1452,8 +1451,8 @@
       "symbol": "NDX",
       "direction": "short",
       "netR": -0.82,
-      "ruleStatus": "BROKE",
-      "ruleNote": "Added a second entry to a position opened three minutes earlier; no adding, including to winners."
+      "ruleStatus": "OK",
+      "ruleNote": "Followed the framework: size within cap, one position at a time, within the H1 and daily limits."
     }
   ]
 }
