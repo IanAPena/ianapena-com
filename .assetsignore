@@ -3,3 +3,5 @@ wrangler.jsonc
 .gitignore
 .git
 node_modules
+src
+.wrangler
