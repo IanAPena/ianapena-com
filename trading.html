@@ -74,7 +74,7 @@
             <div class="card">
               <div class="stat-label">From the prior logged snapshot</div>
               <p class="delta-line" id="darwinPrev" style="margin-top:0.8rem"></p>
-              <p class="stat-note">The Dec 18 snapshot is labeled 14:00 UTC, before Friday’s session close. A post-Friday rating was not yet verified.</p>
+              <p class="stat-note" id="darwinSnapNote"></p>
             </div>
           </div>
         </div>
@@ -83,7 +83,7 @@
       <section class="section">
         <div class="wrap">
           <h2>Latest Week, Pinned</h2>
-          <p class="section-lead">First week of the 50-day reset. Headline R stats stay pinned here; the weekly card opens full size on click.</p>
+          <p class="section-lead" id="pinLead">Headline R stats stay pinned here; the weekly card opens full size on click.</p>
           <div class="week-pin">
             <div class="card">
               <div class="stat-label">Pinned week</div>
@@ -140,8 +140,8 @@
             <div class="control-group">
               <div class="control-label">Timeframe</div>
               <div class="seg" id="periodFilters">
-                <button type="button" data-period="all" class="active">All Logged (3 Weeks)</button>
-                <button type="button" data-period="reset">50-Day Reset Only (Dec 14+)</button>
+                <button type="button" data-period="all" class="active">All Logged</button>
+                <button type="button" data-period="reset">50-Day Reset Only</button>
               </div>
             </div>
             <div class="control-group">

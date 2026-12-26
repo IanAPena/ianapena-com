@@ -60,6 +60,33 @@
     return data.weeks[data.weeks.length - 1];
   }
 
+  function weekCountLabel(count) {
+    return count + (count === 1 ? " Week" : " Weeks");
+  }
+
+  function resetWeekNumber(data, week) {
+    var n = 0;
+    for (var i = 0; i < data.weeks.length; i += 1) {
+      if (data.weeks[i].startDate >= data.meta.resetStart) n += 1;
+      if (data.weeks[i].id === week.id) return data.weeks[i].startDate >= data.meta.resetStart ? n : 0;
+    }
+    return 0;
+  }
+
+  function formatShortDate(iso) {
+    var parts = iso.split("-");
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return months[Number(parts[1]) - 1] + " " + Number(parts[2]);
+  }
+
+  function allLoggedLabel() {
+    return "All Logged (" + weekCountLabel(state.data.weeks.length) + ")";
+  }
+
+  function resetPeriodLabel() {
+    return "50-Day Reset Only (" + formatShortDate(state.data.meta.resetStart) + "+)";
+  }
+
   function previousDarwinWeek(data) {
     for (var i = data.weeks.length - 2; i >= 0; i -= 1) {
       if (data.weeks[i].darwinIA) return data.weeks[i];
@@ -169,6 +196,9 @@
     els.darwinReturn.textContent = formatPct(latest.decReturnPct, 2);
     els.darwinReturn.className = "stat-value " + rClass(latest.decReturnPct);
     els.darwinSnap.textContent = "Snapshot: " + latest.snapshotLabel;
+    if (els.darwinSnapNote) {
+      els.darwinSnapNote.textContent = "Latest logged snapshot: " + latest.snapshotLabel + ".";
+    }
     if (prevWeek && prevWeek.darwinIA) {
       var prev = prevWeek.darwinIA;
       var ratingDelta = latest.rating - prev.rating;
@@ -187,6 +217,13 @@
 
   function renderPinnedWeek() {
     var week = latestWeek(state.data);
+    var resetN = resetWeekNumber(state.data, week);
+    if (els.pinLead) {
+      els.pinLead.textContent = (resetN
+        ? "Week " + resetN + " of the 50-day reset. "
+        : "Latest logged week. ") +
+        "Headline R stats stay pinned here; the weekly card opens full size on click.";
+    }
     els.pinLabel.textContent = week.label;
     els.pinNet.textContent = formatR(week.netR);
     els.pinNet.className = "stat-value " + rClass(week.netR);
@@ -329,7 +366,14 @@
   }
 
   function periodLabel() {
-    return state.periodFilter === "reset" ? "50-Day Reset Only (Dec 14+)" : "All Logged (3 Weeks)";
+    return state.periodFilter === "reset" ? resetPeriodLabel() : allLoggedLabel();
+  }
+
+  function renderPeriodFilters() {
+    var allBtn = document.querySelector('[data-period="all"]');
+    var resetBtn = document.querySelector('[data-period="reset"]');
+    if (allBtn) allBtn.textContent = allLoggedLabel();
+    if (resetBtn) resetBtn.textContent = resetPeriodLabel();
   }
 
   function ruleLabel() {
@@ -547,7 +591,9 @@
     els.darwinRank = byId("darwinRank");
     els.darwinReturn = byId("darwinReturn");
     els.darwinSnap = byId("darwinSnap");
+    els.darwinSnapNote = byId("darwinSnapNote");
     els.darwinPrev = byId("darwinPrev");
+    els.pinLead = byId("pinLead");
     els.pinLabel = byId("pinLabel");
     els.pinNet = byId("pinNet");
     els.pinTrades = byId("pinTrades");
@@ -581,6 +627,7 @@
     renderHero();
     renderDarwin();
     renderPinnedWeek();
+    renderPeriodFilters();
     renderInstrumentFilters();
     renderWeeks();
     refreshAnalytics();
