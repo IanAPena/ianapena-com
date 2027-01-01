@@ -5,11 +5,11 @@
     "resetStart": "2026-12-14",
     "resetGoal": "50 trading days · Road to DarwinIA Gold",
     "latestDarwinIA": {
-      "rating": 74.46,
-      "rank": 859,
-      "total": 8927,
-      "decReturnPct": 2.26,
-      "snapshotLabel": "Dec 25, 2026 · 7:00 PM ET"
+      "rating": 74.63,
+      "rank": 888,
+      "total": 9018,
+      "decReturnPct": 2.3,
+      "snapshotLabel": "Jan 1, 2027 · 8:26 AM ET"
     },
     "unit": "R (1R = fixed risk unit, identical across all weeks)",
     "weeksOrder": "chronological (oldest first)",
@@ -371,6 +371,96 @@
         "No QRZC trades are logged for Thursday Dec 24 or Friday Dec 25; Friday’s market was closed for Christmas."
       ],
       "nextFocus": "Hold the 2-trades-per-H1 cap and keep Tuesday–Wednesday’s 100% compliant execution as the default."
+    },
+    {
+      "id": "2027-01-01",
+      "label": "Dec 28, 2026 – Jan 1, 2027",
+      "startDate": "2026-12-28",
+      "endDate": "2027-01-01",
+      "cardImage": "assets/cards/qrzc-week-2027-01-01.png",
+      "netR": 3.28,
+      "trades": 18,
+      "wins": 8,
+      "losses": 10,
+      "winRate": 44.44,
+      "avgWinR": 1.45,
+      "avgLossR": -0.83,
+      "profitFactor": 1.4,
+      "okTrades": 12,
+      "brokeTrades": 6,
+      "okR": -0.67,
+      "brokeR": 3.95,
+      "days": [
+        {
+          "date": "2026-12-28",
+          "label": "Mon Dec 28",
+          "netR": -0.08,
+          "trades": 7,
+          "wins": 3,
+          "losses": 4,
+          "ruleStatus": "OK"
+        },
+        {
+          "date": "2026-12-29",
+          "label": "Tue Dec 29",
+          "netR": 1.04,
+          "trades": 1,
+          "wins": 1,
+          "losses": 0,
+          "ruleStatus": "OK"
+        },
+        {
+          "date": "2026-12-30",
+          "label": "Wed Dec 30",
+          "netR": 3.6,
+          "trades": 5,
+          "wins": 3,
+          "losses": 2,
+          "ruleStatus": "BROKE"
+        },
+        {
+          "date": "2026-12-31",
+          "label": "Thu Dec 31",
+          "netR": -1.28,
+          "trades": 5,
+          "wins": 1,
+          "losses": 4,
+          "ruleStatus": "BROKE"
+        },
+        {
+          "date": "2027-01-01",
+          "label": "Fri Jan 1",
+          "netR": 0.0,
+          "trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "ruleStatus": "NO TRADES"
+        }
+      ],
+      "byInstrument": [
+        {
+          "symbol": "NDX",
+          "trades": 18,
+          "netR": 3.28,
+          "okTrades": 12,
+          "brokeTrades": 6
+        }
+      ],
+      "darwinIA": {
+        "rating": 74.63,
+        "rank": 888,
+        "total": 9018,
+        "decReturnPct": 2.3,
+        "snapshotLabel": "Jan 1, 2027 · 8:26 AM ET"
+      },
+      "notes": [
+        "Closed trades finished +3.28R on 18 NDX trades (8W / 10L). Monday and Tuesday were fully compliant on entry rules. Every position stayed within the 0.4-lot cap.",
+        "Wednesday: a 9-second hedge and a third entry in the 10:00 H1 candle. Thursday: the first position, four split tickets counted as one trade, had no stop-loss on record; a third entry in the 09:00 H1 candle crossed the daily stop, and the next short opened after that stop. A profitable rule break is still a rule break.",
+        "Exit plan: on the Tuesday-session overnight short and Thursday's last closed short, the full position stayed on well past 1R and gave back open profit. Take half off at 1R on scalps, then finish at 2R; for swings, size at 0.2 lot and trail the remainder behind the prior H1 candle.",
+        "Darwinex confirmed that QRZC did not reach 75.00 for December, so there will be no January allocation. The December DarwinIA SILVER rating is 74.63. January is a clean start: follow the same rules from the first trade.",
+        "An additional long opened Thursday at 3:56 PM ET, also after the −3R daily stop (BROKE), was still open when this card was prepared. It is excluded from the closed-trade totals until it closes. Friday Jan 1: market closed."
+      ],
+      "nextFocus": "Put a stop on every entry, stop at two trades per H1 candle, keep one position at a time, and end the day at −3R."
     }
   ],
   "trades": [
@@ -1453,6 +1543,186 @@
       "netR": -0.82,
       "ruleStatus": "OK",
       "ruleNote": "Followed the framework: size within cap, one position at a time, within the H1 and daily limits."
+    },
+    {
+      "id": "2027-01-01-01",
+      "weekId": "2027-01-01",
+      "date": "2026-12-28",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 1.51,
+      "ruleStatus": "OK",
+      "ruleNote": "Sunday evening entry counts as Monday. Closed +75.9 NDX points; within size, position, H1 and daily limits."
+    },
+    {
+      "id": "2027-01-01-02",
+      "weekId": "2027-01-01",
+      "date": "2026-12-28",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": 1.09,
+      "ruleStatus": "OK",
+      "ruleNote": "Closed the full position at about +54.9 points. Within size, position, H1 and daily limits."
+    },
+    {
+      "id": "2027-01-01-03",
+      "weekId": "2027-01-01",
+      "date": "2026-12-28",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.9,
+      "ruleStatus": "OK",
+      "ruleNote": "Within the 0.4-lot cap, with a stop on record, one position at a time, and within the H1 and daily limits."
+    },
+    {
+      "id": "2027-01-01-04",
+      "weekId": "2027-01-01",
+      "date": "2026-12-28",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": 0.4,
+      "ruleStatus": "OK",
+      "ruleNote": "Within the 0.4-lot cap, with a stop on record, one position at a time, and within the H1 and daily limits."
+    },
+    {
+      "id": "2027-01-01-05",
+      "weekId": "2027-01-01",
+      "date": "2026-12-28",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.75,
+      "ruleStatus": "OK",
+      "ruleNote": "Within the 0.4-lot cap, with a stop on record, one position at a time, and within the H1 and daily limits."
+    },
+    {
+      "id": "2027-01-01-06",
+      "weekId": "2027-01-01",
+      "date": "2026-12-28",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.69,
+      "ruleStatus": "OK",
+      "ruleNote": "Within the 0.4-lot cap, with a stop on record, one position at a time, and within the H1 and daily limits."
+    },
+    {
+      "id": "2027-01-01-07",
+      "weekId": "2027-01-01",
+      "date": "2026-12-28",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.73,
+      "ruleStatus": "OK",
+      "ruleNote": "Within the 0.4-lot cap, with a stop on record, one position at a time, and within the H1 and daily limits."
+    },
+    {
+      "id": "2027-01-01-08",
+      "weekId": "2027-01-01",
+      "date": "2026-12-29",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 1.04,
+      "ruleStatus": "OK",
+      "ruleNote": "Monday evening entry counts as Tuesday; closed Wednesday morning. Held the full 0.4 lot well past 1R before trailing the stop. Take a partial at 1R and protect open profit sooner."
+    },
+    {
+      "id": "2027-01-01-09",
+      "weekId": "2027-01-01",
+      "date": "2026-12-30",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.95,
+      "ruleStatus": "OK",
+      "ruleNote": "Within the 0.4-lot cap, with a stop on record, one position at a time, and within the H1 and daily limits."
+    },
+    {
+      "id": "2027-01-01-10",
+      "weekId": "2027-01-01",
+      "date": "2026-12-30",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 1.24,
+      "ruleStatus": "OK",
+      "ruleNote": "Within the 0.4-lot cap, with a stop on record, one position at a time, and within the H1 and daily limits."
+    },
+    {
+      "id": "2027-01-01-11",
+      "weekId": "2027-01-01",
+      "date": "2026-12-30",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -0.36,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Entered within the rules, but a later short hedged this long for 9 seconds. Marked BROKE under the existing rule that flags both sides of an overlap."
+    },
+    {
+      "id": "2027-01-01-12",
+      "weekId": "2027-01-01",
+      "date": "2026-12-30",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 0.03,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Opened a short while a long was still open: a 9-second hedge. Close the first position before opening another."
+    },
+    {
+      "id": "2027-01-01-13",
+      "weekId": "2027-01-01",
+      "date": "2026-12-30",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 3.64,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Third entry in the 10:00 H1 candle without an earlier 2R winner that hour. Took partials, but a profitable trade is still a rule break."
+    },
+    {
+      "id": "2027-01-01-14",
+      "weekId": "2027-01-01",
+      "date": "2026-12-31",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -1.0,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Four 0.1-lot tickets opened within 5 seconds count as one allowed 0.4-lot position. BROKE only because no stop-loss is on record; the position was closed manually near −1R."
+    },
+    {
+      "id": "2027-01-01-15",
+      "weekId": "2027-01-01",
+      "date": "2026-12-31",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": -0.92,
+      "ruleStatus": "OK",
+      "ruleNote": "Within the 0.4-lot cap, with a stop on record, one position at a time, and within the H1 and daily limits."
+    },
+    {
+      "id": "2027-01-01-16",
+      "weekId": "2027-01-01",
+      "date": "2026-12-31",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -1.01,
+      "ruleStatus": "OK",
+      "ruleNote": "Opened at 9:33:12 AM ET, after the previous short closed at 9:30:10 AM ET; no overlap or hedge."
+    },
+    {
+      "id": "2027-01-01-17",
+      "weekId": "2027-01-01",
+      "date": "2026-12-31",
+      "symbol": "NDX",
+      "direction": "long",
+      "netR": -0.99,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Third entry in the 09:00 H1 candle without an earlier 2R winner that hour. Opened with less than 1R of daily risk remaining and carried the day past the −3R daily stop."
+    },
+    {
+      "id": "2027-01-01-18",
+      "weekId": "2027-01-01",
+      "date": "2026-12-31",
+      "symbol": "NDX",
+      "direction": "short",
+      "netR": 2.63,
+      "ruleStatus": "BROKE",
+      "ruleNote": "Opened after the −3R daily stop was exceeded. Held the full position past the 2R scalp target and gave back much of the open profit. A winning trade opened after the daily stop is still BROKE."
     }
   ]
 }
