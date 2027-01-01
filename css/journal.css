@@ -193,6 +193,25 @@ h1 {
   max-width: 760px;
 }
 
+.explain-grid { margin-top: 0.2rem; }
+
+.explain-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.explain-card p {
+  margin: 0;
+  color: rgba(245, 245, 247, 0.85);
+}
+
+.explain-note {
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin: 1rem 0 0;
+  max-width: 760px;
+}
+
 .card {
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
